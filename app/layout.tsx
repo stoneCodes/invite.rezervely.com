@@ -6,7 +6,7 @@ import { getLang, getT } from "@/lib/i18n/server";
 import WebAnalytics from "@/components/WebAnalytics";
 
 export async function generateMetadata(): Promise<Metadata> {
-  const t = await getT();
+  const [t, lang] = await Promise.all([getT(), getLang()]);
   return {
     // Adresse absolue des images d'aperçu (og:image) : sans elle, Next met http://localhost:3000 hors de Vercel.
     metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "https://ecartestudio.com"),
@@ -14,6 +14,9 @@ export async function generateMetadata(): Promise<Metadata> {
     applicationName: "E-carte Studio",
     appleWebApp: { title: "E-carte Studio" },
     description: t.meta.description,
+    // Valeurs par défaut pour les partages (WhatsApp, Facebook…) ; une page qui définit son propre openGraph les remplace.
+    openGraph: { siteName: "E-carte Studio", type: "website", locale: lang === "en" ? "en_US" : "fr_FR", images: [{ url: "/og-accueil.jpg", width: 1200, height: 630 }] },
+    twitter: { card: "summary_large_image" },
   };
 }
 export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover" };

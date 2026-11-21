@@ -6,7 +6,10 @@ import { LangSwitch } from "@/components/I18n";
 import { getLang, getT } from "@/lib/i18n/server";
 import { getPrices, paymentsOn } from "@/lib/payment";
 import { DEFAULT_PRICES, money, separateTotal } from "@/lib/prices";
+import { seoDict } from "@/lib/i18n/seo";
 import "./offres.css";
+
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://ecartestudio.com";
 
 /* Page « Offres » (proposition A choisie par Glad le 16 nov. 2026, maquette docs/maquettes/offres.*) :
    trois cartes de papeterie (le pack au centre en encre et dorure), puis le tableau des fonctionnalités.
@@ -14,7 +17,8 @@ import "./offres.css";
 
 export async function generateMetadata(): Promise<Metadata> {
   const t = await getT();
-  return { title: t.offers.meta, description: t.offers.metaDesc, alternates: { canonical: "/offres" } };
+  return { title: t.offers.meta, description: t.offers.metaDesc, alternates: { canonical: "/offres" },
+    openGraph: { siteName: "E-carte Studio", type: "website", url: "/offres", title: `${t.offers.meta} · E-carte Studio`, description: t.offers.metaDesc, images: [{ url: "/og-accueil.jpg", width: 1200, height: 630 }] } };
 }
 
 const STD_START = "/creer?t=std-nuit-doree";
@@ -38,8 +42,17 @@ export default async function Offres() {
   const o = t.offers;
   const eur = (c: number) => money(lang, c);
   const sum = separateTotal(p);
+  // Données structurées des formules (prix dans les résultats Google), seulement quand les paiements sont actifs :
+  // tant que la publication est offerte, annoncer un prix à Google serait trompeur.
+  const sd = seoDict(lang);
+  const offersLd = enabled ? { "@context": "https://schema.org", "@graph": (["std", "invitation", "pack"] as const).map((k) => ({
+    "@type": "Product", name: sd.productName(k), description: sd.offerDesc, brand: { "@type": "Brand", name: "E-carte Studio" },
+    image: `${SITE}/og-accueil.jpg`,
+    offers: { "@type": "Offer", price: (p[k] / 100).toFixed(2), priceCurrency: "EUR", availability: "https://schema.org/InStock", url: `${SITE}/offres` },
+  })) } : null;
   return (
     <main className="site of-page">
+      {offersLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(offersLd).replace(/</g, "\\u003c") }} />}
       <nav className="of-nav wrap-site">
         <Link href="/" className="ed-home" aria-label={t.common.backHome}><span aria-hidden="true">←</span> <Logo height={28} /></Link>
         <div className="of-nav-r">

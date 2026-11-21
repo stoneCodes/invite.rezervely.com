@@ -5,7 +5,8 @@ import { getPrices, paymentsOn } from "@/lib/payment";
 import { getTemplateOrder } from "@/lib/admin/templateOrder";
 
 export async function generateMetadata() {
-  return { title: (await getT()).meta.create };
+  // Éditeur (avec ?t=… et ?pack=… en variantes) : rien à montrer à Google, les pages de démo et l'accueil suffisent (docs/seo.md).
+  return { title: (await getT()).meta.create, robots: { index: false, follow: true } };
 }
 
 export default async function CreerPage() {
