@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Origami · animations au défilement</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Jost:wght@300;500&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Maquette : 3 directions d'animation au défilement pour l'invitation Origami « Le papier sculpté ».
+   Chaque téléphone défile pour de vrai (molette, doigt) ; les animations sont pilotées par la position du défilement, pas jouées une seule fois. */
+:root{--ink:#2B2419;--gold:#A8884F;--paper:#F8F3EA;
+  --foil:linear-gradient(115deg,#9c7a3e 0%,#e9d5a3 22%,#b8955e 40%,#f6e7c1 58%,#a8884f 78%,#d9c08a 100%);
+  --foil-d:linear-gradient(115deg,#7a5a24 0%,#c9a560 40%,#8a6a30 75%,#b8955e 100%);
+  --img:../../public/img/}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E2D6;color:var(--ink);font:300 15px/1.5 Jost,system-ui,sans-serif}
+header.top{max-width:1180px;margin:0 auto;padding:34px 20px 8px;text-align:center}
+header.top small{font:500 .62rem Jost;letter-spacing:.4em;text-transform:uppercase;color:#8a6a3a}
+header.top h1{margin:8px 0 6px;font:400 2.6rem/1.1 Italiana}
+header.top p{margin:0 auto;max-width:720px;color:#5a4630}
+.grid{max-width:1180px;margin:0 auto;padding:24px 16px 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media (max-width:980px){.grid{grid-template-columns:1fr;justify-items:center}}
+.col{display:grid;justify-items:center;gap:14px;align-content:start}
+.tag{font:400 2rem/1 Italiana}.tag b{font-weight:400;color:var(--gold)}
+.col h2{margin:0;font:italic 400 1.35rem Cormorant Garamond;text-align:center}
+.col ul{margin:0;padding-left:18px;max-width:330px;font-size:.92rem;color:#4a3a28}
+.col ul li{margin:4px 0}
+.rec{display:inline-block;padding:4px 10px;border-radius:20px;background:var(--ink);color:#F6EFE2;font:500 .56rem Jost;letter-spacing:.3em;text-transform:uppercase}
+
+/* Téléphone */
+.ph{position:relative;width:300px;height:640px;border-radius:44px;background:#111;padding:10px;box-shadow:0 30px 60px -25px rgba(40,30,15,.55)}
+.ph::before{content:"";position:absolute;left:50%;top:18px;width:90px;height:24px;margin-left:-45px;border-radius:14px;background:#000;z-index:9}
+.scr{position:relative;height:100%;border-radius:35px;overflow-y:auto;overflow-x:hidden;background:#EFE8DC url(../../public/img/origami-papier.webp) 0 0/420px;scrollbar-width:none;overscroll-behavior:contain}
+.scr::-webkit-scrollbar{display:none}
+.scr .sec{position:relative;padding:28px 18px}
+.hint{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:500 .5rem Jost;letter-spacing:.34em;text-transform:uppercase;color:#7a6448;pointer-events:none;transition:opacity .4s;z-index:8}
+.foilt{background:var(--foil-d);-webkit-background-clip:text;background-clip:text;color:transparent}
+.k{display:block;text-align:center;font:500 .5rem Jost;letter-spacing:.4em;text-transform:uppercase;color:#8a6a3a}
+.t{text-align:center;margin:8px 0 0;font:400 1.75rem/1.1 Italiana}
+.medal{width:86px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;background:url(../../public/img/origami-medaillon.webp) center/100%;box-shadow:0 14px 22px -10px rgba(70,48,22,.6)}
+.medal span{font:400 1.5rem Pinyon Script;color:#6b4f1c;text-shadow:0 1px 0 rgba(255,236,170,.75),0 -1px 1px rgba(70,48,14,.5)}
+.sheet{background:url(../../public/img/origami-papier.webp) 0 0/420px #F8F3EA;box-shadow:0 1px 2px rgba(70,48,22,.14),0 26px 40px -24px rgba(70,48,22,.55)}
+.step{display:grid;grid-template-columns:54px 1fr;align-items:baseline;padding:11px 0}
+.step time{font:400 1.05rem Italiana}
+.step h3{margin:0;font:400 1.02rem Cormorant Garamond}
+.step p{margin:2px 0 0;font:500 .45rem Jost;letter-spacing:.26em;text-transform:uppercase;color:#8a7458}
+.date{text-align:center;padding:6px 0}
+.date b{display:block;font:400 4rem/1 Italiana}
+.date span{font:500 .55rem Jost;letter-spacing:.36em;text-transform:uppercase}
+.date i{display:block;font:italic 400 1rem Cormorant Garamond;color:#5a4630}
+
+/* ---------- A. La feuille qui se déplie ---------- */
+.A .fold{perspective:900px;margin:0 0 40px}
+.A .pan{position:relative;padding:18px 18px 14px;transform-style:preserve-3d;backface-visibility:hidden}
+.A .pan::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(70,48,22,.35),rgba(70,48,22,.05));opacity:var(--sh,0)}
+.A .pan.p1{transform-origin:50% 100%;transform:rotateX(calc(var(--a,0) * 1deg))}
+.A .pan.p3{transform-origin:50% 0;transform:rotateX(calc(var(--a,0) * -1deg))}
+.A .fold{transform:translateY(calc((1 - var(--p,1)) * 60px)) scale(calc(.86 + var(--p,1) * .14));opacity:calc(.2 + var(--p,1) * .8)}
+.A .emb .w{display:inline-block;white-space:nowrap}
+.A .emb span:not(.w){display:inline-block;opacity:calc(var(--q,1));transform:translateY(calc((1 - var(--q,1)) * 10px));text-shadow:0 1px 0 rgba(255,255,255,.8),0 -1px 0 rgba(70,48,22,calc((1 - var(--q,1)) * .5))}
+.A .hero{height:560px;display:grid;place-items:center;text-align:center;background:url(../../public/img/origami-relief-plat-v.webp) center/cover}
+.A .hero h1{margin:14px 0 0;font:400 2.4rem/1 Italiana}
+
+/* ---------- B. La caméra dans le papier ---------- */
+.B .pin{height:1500px;position:relative}
+.B .stage{position:sticky;top:0;height:620px;overflow:hidden}
+.B .lay{position:absolute;inset:-6%;background:center/cover}
+.B .l1{background-image:url(../../public/img/origami-relief-plie-v.webp);transform:scale(calc(1 + var(--p,0) * .5));filter:blur(calc(var(--p,0) * 3px))}
+.B .l2{background-image:url(../../public/img/origami-relief-plat-v.webp);
+  -webkit-mask:radial-gradient(circle at 50% 46%,#000 calc(var(--p,0) * 520px),transparent calc(var(--p,0) * 820px));mask:radial-gradient(circle at 50% 46%,#000 calc(var(--p,0) * 520px),transparent calc(var(--p,0) * 820px))}
+.B .ttl{position:absolute;left:0;right:0;top:46%;display:grid;justify-items:center;text-align:center;translate:0 -50%}
+.B .ttl .medal{transform:translateY(calc(var(--p,0) * -150px)) scale(calc(1 - var(--p,0) * .45)) rotateY(calc(var(--p,0) * 360deg))}
+.B .ttl h1{margin:10px 0 0;font:400 2.5rem/1 Italiana;display:grid}
+.B .ttl h1 span{display:block;opacity:clamp(0,calc((var(--p,0) - .25) * 4),1);transform:translateY(calc((1 - clamp(0,(var(--p,0) - .25) * 3,1)) * 40px)) ;letter-spacing:calc((1 - clamp(0,(var(--p,0) - .25) * 2,1)) * .5em)}
+.B .ttl h1 i{font:400 1.6rem Pinyon Script;opacity:clamp(0,calc((var(--p,0) - .45) * 4),1)}
+.B .ttl small{opacity:clamp(0,calc((var(--p,0) - .2) * 4),1)}
+.B .prog{position:relative;padding:30px 18px 40px}
+.B .thread{position:absolute;left:44px;top:110px;bottom:60px;width:2px}
+.B .thread svg{width:100%;height:100%;overflow:visible}
+.B .thread path{fill:none;stroke:#B8955E;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--p,0))}
+.B .card{position:relative;margin:0 0 16px 50px;padding:12px 14px;transform:translateX(calc((1 - var(--q,0)) * 50px)) rotateY(calc((1 - var(--q,0)) * -35deg)) translateZ(0);opacity:calc(.15 + var(--q,0) * .85);
+  box-shadow:0 calc(var(--q,0) * 22px) calc(var(--q,0) * 30px) calc(var(--q,0) * -14px) rgba(70,48,22,.55)}
+.B .card::before{content:"";position:absolute;left:-36px;top:50%;width:12px;height:12px;margin-top:-6px;rotate:45deg;background:var(--foil);transform:scale(var(--q,0))}
+.B .progw{perspective:800px}
+.B .datebig{height:900px;position:relative}
+.B .datebig .stage2{position:sticky;top:120px;height:380px;display:grid;place-items:center}
+.B .datebig .digit{font:400 9rem/1 Italiana;transform:scale(calc(3 - var(--p,0) * 2));opacity:calc(var(--p,0) * 1.2);filter:blur(calc((1 - var(--p,0)) * 8px))}
+
+/* ---------- C. L'atelier de dorure ---------- */
+.C .rake{position:sticky;top:0;height:0;z-index:5;pointer-events:none}
+.C .rake::before{content:"";position:absolute;left:0;top:0;width:100%;height:620px;mix-blend-mode:soft-light;
+  background:linear-gradient(calc(120deg + var(--s,0) * 40deg),transparent 30%,rgba(255,250,230,.9) 45%,transparent 60%)}
+/* Gaufrage à blanc, puis la feuille d'or s'étale de gauche à droite (dégradé qui grandit, découpé dans le texte). */
+.C .gild{background:linear-gradient(90deg,#8a6a30,#e9d5a3 30%,#b8955e 55%,#f3e3b8 75%,#a8884f) 0 0/calc(var(--q,0) * 100% + .1%) 100% no-repeat,linear-gradient(#D9CDB8,#D9CDB8);
+  -webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 -1px 0 rgba(70,48,22,.25))}
+.C .deck{perspective:900px}
+.C .deal{margin:0 0 30px;padding:20px 18px;transform-origin:50% 120%;
+  transform:translateY(calc((1 - var(--p,1)) * 160px)) rotate(calc((1 - var(--p,1)) * var(--r,-9deg))) rotateX(calc((1 - var(--p,1)) * 35deg));opacity:calc(.1 + var(--p,1) * .9)}
+.C .hero{height:600px;display:grid;place-items:center;text-align:center;background:url(../../public/img/origami-relief-plie-v.webp) center/cover;position:relative}
+.C .hero::after{content:"";position:absolute;inset:0;background:url(../../public/img/origami-relief-plat-v.webp) center/cover;opacity:var(--p,0)}
+.C .hero>div{position:relative;z-index:2}
+.C .hero h1{margin:12px 0 0;font:400 2.5rem/1 Italiana}
+.C .bar{height:1px;margin:12px auto 0;background:var(--foil);width:calc(var(--q,0) * 140px)}
+.C .tile{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.C .tile span{display:grid;justify-items:center;padding:12px 2px;font:500 .42rem Jost;letter-spacing:.26em;text-transform:uppercase;color:#8a6a3a;
+  transform:translateY(calc((1 - var(--q,0)) * 40px)) rotateX(calc((1 - var(--q,0)) * -80deg));transform-origin:50% 0;opacity:var(--q,0)}
+.C .tile b{font:400 1.5rem Italiana}
+.C .tile span:nth-child(2){--d:.15}.C .tile span:nth-child(3){--d:.3}.C .tile span:nth-child(4){--d:.45}
+</style></head><body>
+<header class="top"><small>Origami · Le papier sculpté</small><h1>Animations au défilement</h1>
+<p>Faites défiler chaque téléphone (molette ou doigt). Ici les animations suivent votre doigt : elles avancent quand on descend, reculent quand on remonte. Aujourd'hui, chaque bloc apparaît une seule fois en fondu.</p></header>
+<div class="grid">
+
+<!-- A -->
+<div class="col"><span class="tag"><b>A</b> · La feuille qui se déplie</span>
+  <div class="ph"><div class="scr A" id="A">
+    <section class="hero"><div><div class="medal" style="margin:auto"><span>L&amp;S</span></div><small class="k" style="margin-top:16px">Nous nous marions</small><h1>Léa &amp; Samuel</h1></div></section>
+    <div class="sec">
+      <div class="fold sheet" data-fold><div class="pan p1"><span class="k">Le grand jour</span><p class="t emb">Une date bien pliée</p></div>
+        <div class="pan p2"><div class="date"><span>Réservez la date</span><b class="foilt">13</b><span>Juin 2027</span><i>Dimanche · 15h00</i></div></div>
+        <div class="pan p3"><p style="margin:0;text-align:center;font:italic 1rem Cormorant Garamond;color:#5a4630">Au Domaine des Tilleuls</p></div></div>
+      <div class="fold sheet" data-fold><div class="pan p1"><span class="k">Le déroulé</span><p class="t emb">Le programme</p></div>
+        <div class="pan p2"><div class="step"><time class="foilt">14h30</time><div><h3>Cérémonie civile</h3><p>Mairie</p></div></div><div class="step"><time class="foilt">16h00</time><div><h3>Bénédiction</h3><p>Jardin du domaine</p></div></div></div>
+        <div class="pan p3"><div class="step"><time class="foilt">18h00</time><div><h3>Vin d'honneur</h3><p>Terrasse</p></div></div><div class="step"><time class="foilt">20h30</time><div><h3>Dîner &amp; soirée</h3><p>Jusqu'au bout de la nuit</p></div></div></div></div>
+      <div class="fold sheet" data-fold><div class="pan p1"><span class="k">Le lieu</span><p class="t emb">Domaine des Tilleuls</p></div>
+        <div class="pan p2"><p style="margin:0;text-align:center;font:italic 1.05rem Cormorant Garamond">12 allée des Tilleuls, 78000 Versailles</p></div>
+        <div class="pan p3" style="text-align:center"><span class="k">Itinéraire · Agenda</span></div></div>
+      <div style="height:120px"></div>
+    </div></div><span class="hint">Faites défiler</span></div>
+  <h2>Chaque feuille arrive pliée en trois et se déplie sous le doigt</h2>
+  <ul><li>Les deux volets tournent en 3D autour des plis, avec l'ombre qui s'efface à mesure qu'ils s'ouvrent.</li>
+  <li>Les titres s'impriment lettre par lettre, comme gaufrés dans le papier.</li>
+  <li>Le plus fidèle à l'idée « papier sculpté ». Effet régulier, sur toutes les sections.</li></ul>
+</div>
+
+<!-- B -->
+<div class="col"><span class="tag"><b>B</b> · La caméra dans le papier</span>
+  <div class="ph"><div class="scr B" id="B">
+    <div class="pin" data-pin><div class="stage"><div class="lay l1"></div><div class="lay l2"></div>
+      <div class="ttl"><div class="medal"><span>L&amp;S</span></div><small class="k" style="margin-top:14px">Nous nous marions</small><h1><span>Léa</span><i>&amp;</i><span>Samuel</span></h1></div></div></div>
+    <div class="datebig" data-pin2><div class="stage2"><div style="text-align:center"><span class="k">Réservez la date</span><div class="digit foilt">13</div><span class="k" style="color:var(--ink)">Juin 2027</span></div></div></div>
+    <div class="prog" data-prog><span class="k">Le déroulé</span><p class="t">Le programme</p>
+      <div class="thread"><svg viewBox="0 0 2 100" preserveAspectRatio="none"><path pathLength="1" d="M1 0 V100"/></svg></div>
+      <div class="progw">
+      <div class="card sheet" data-card><div class="step"><time class="foilt">14h30</time><div><h3>Cérémonie civile</h3><p>Mairie</p></div></div></div>
+      <div class="card sheet" data-card><div class="step"><time class="foilt">16h00</time><div><h3>Bénédiction</h3><p>Jardin du domaine</p></div></div></div>
+      <div class="card sheet" data-card><div class="step"><time class="foilt">18h00</time><div><h3>Vin d'honneur</h3><p>Terrasse</p></div></div></div>
+      <div class="card sheet" data-card><div class="step"><time class="foilt">20h30</time><div><h3>Dîner &amp; soirée</h3><p>Jusqu'au bout</p></div></div></div></div>
+    </div><div style="height:200px"></div>
+  </div><span class="hint">Faites défiler</span></div>
+  <h2>Des scènes qui restent à l'écran pendant qu'on avance dedans</h2>
+  <ul><li>Le haut reste fixé : au défilement, le papier s'aplatit en vague, le médaillon tourne et monte, les prénoms se resserrent.</li>
+  <li>La date arrive de très près, floue, et se met au point.</li>
+  <li>Un fil d'or se dessine au fil du programme et chaque étape sort du papier quand il l'atteint.</li>
+  <li>Le plus « cinéma » : effet waouh le plus fort.</li></ul>
+</div>
+
+<!-- C -->
+<div class="col"><span class="tag"><b>C</b> · L'atelier de dorure</span>
+  <div class="ph"><div class="scr C" id="C"><div class="rake"></div>
+    <section class="hero" data-hero><div><div class="medal" style="margin:auto"><span>L&amp;S</span></div><small class="k" style="margin-top:16px">Nous nous marions</small><h1>Léa &amp; Samuel</h1></div></section>
+    <div class="sec deck">
+      <div class="deal sheet" data-deal style="--r:-9deg"><span class="k">Le grand jour</span><p class="t"><span class="gild" data-gild data-t="Une date bien pliée">Une date bien pliée</span></p><div class="bar" data-bar></div>
+        <div class="date"><b><span class="gild" data-gild data-t="13">13</span></b><span>Juin 2027</span></div></div>
+      <div class="deal sheet" data-deal style="--r:8deg"><span class="k">Encore</span><div class="tile" data-tile style="margin-top:10px"><span><b class="foilt">203</b>jours</span><span><b class="foilt">22</b>heures</span><span><b class="foilt">38</b>min</span><span><b class="foilt">10</b>sec</span></div></div>
+      <div class="deal sheet" data-deal style="--r:-7deg"><span class="k">Le déroulé</span><p class="t"><span class="gild" data-gild data-t="Le programme">Le programme</span></p><div class="bar" data-bar></div>
+        <div class="step"><time class="foilt">14h30</time><div><h3>Cérémonie civile</h3><p>Mairie</p></div></div><div class="step"><time class="foilt">16h00</time><div><h3>Bénédiction</h3><p>Jardin</p></div></div><div class="step"><time class="foilt">20h30</time><div><h3>Dîner &amp; soirée</h3><p>Jusqu'au bout</p></div></div></div>
+      <div style="height:160px"></div>
+    </div></div><span class="hint">Faites défiler</span></div>
+  <h2>Les feuilles arrivent comme des cartes posées, la dorure s'applique au défilement</h2>
+  <ul><li>Chaque feuille glisse d'une pile, légèrement de biais, et se pose à plat.</li>
+  <li>Les titres sont d'abord gaufrés à blanc, puis la feuille d'or s'y dépose de gauche à droite.</li>
+  <li>Une lumière rasante balaie la page quand on descend ; le compte à rebours se déplie tuile par tuile.</li>
+  <li>Le plus « luxe discret ».</li></ul>
+</div>
+</div>
+
+<script>
+const cl = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+// Progression d'un élément dans son téléphone : 0 quand il entre par le bas, 1 quand il atteint `end` (part de la hauteur).
+const prog = (el, scr, start = 1, end = .45) => { const r = el.getBoundingClientRect(), s = scr.getBoundingClientRect(), h = s.height;
+  const y = (r.top - s.top) / h; return cl((start - y) / (start - end)); };
+function hide(scr) { const h = scr.parentElement.querySelector(".hint"); if (h) h.style.opacity = scr.scrollTop > 30 ? 0 : 1; }
+
+// A : volets qui se déplient + titres gaufrés
+const A = document.getElementById("A");
+function upA() { hide(A);
+  A.querySelectorAll("[data-fold]").forEach((f) => { const p = prog(f, A, 1.05, .35), e = 1 - Math.pow(1 - p, 3);
+    f.style.setProperty("--p", cl(p * 2.2).toFixed(3)); f.style.setProperty("--a", ((1 - e) * 115).toFixed(1));
+    f.querySelectorAll(".pan").forEach((pn) => pn.style.setProperty("--sh", ((1 - e) * .9).toFixed(2)));
+    f.querySelectorAll(".emb span:not(.w)").forEach((s, i, all) => s.style.setProperty("--q", cl(p * 1.6 - i / all.length * .7).toFixed(3))); }); }
+A.querySelectorAll(".emb").forEach((t) => { t.innerHTML = t.textContent.split(" ").map((w) => `<span class="w">${[...w].map((c) => `<span>${c}</span>`).join("")}</span>`).join(" "); });
+
+// B : scène fixée, date qui se met au point, fil d'or
+const B = document.getElementById("B");
+function upB() { hide(B);
+  const pin = B.querySelector("[data-pin]"), st = B.scrollTop; pin.style.setProperty("--p", cl(st / (pin.offsetHeight - B.clientHeight)).toFixed(3));
+  const d = B.querySelector("[data-pin2]"); d.style.setProperty("--p", cl((st - d.offsetTop + B.clientHeight * .6) / (d.offsetHeight * .55)).toFixed(3));
+  const pr = B.querySelector("[data-prog]"); const pp = prog(pr, B, .7, -.25); pr.style.setProperty("--p", pp.toFixed(3));
+  const cards = [...B.querySelectorAll("[data-card]")]; cards.forEach((c, i) => c.style.setProperty("--q", cl((pp - i / cards.length * .8) * 4).toFixed(3))); }
+
+// C : cartes posées, dorure, lumière rasante
+const C = document.getElementById("C");
+function upC() { hide(C);
+  C.querySelector(".rake").style.setProperty("--s", (C.scrollTop / 900).toFixed(3));
+  const hero = C.querySelector("[data-hero]"); hero.style.setProperty("--p", cl(C.scrollTop / 400).toFixed(3));
+  C.querySelectorAll("[data-deal]").forEach((d) => { const p = prog(d, C, 1.1, .55); d.style.setProperty("--p", (1 - Math.pow(1 - p, 3)).toFixed(3));
+    d.querySelectorAll("[data-gild],[data-bar]").forEach((g) => g.style.setProperty("--q", cl((prog(d, C, .75, .3))).toFixed(3)));
+    d.querySelectorAll("[data-tile] span").forEach((s, i) => s.style.setProperty("--q", cl(prog(d, C, .8, .4) * 1.6 - i * .2).toFixed(3))); }); }
+
+[[A, upA], [B, upB], [C, upC]].forEach(([s, f]) => { s.addEventListener("scroll", () => requestAnimationFrame(f), { passive: true }); f(); });
+addEventListener("resize", () => { upA(); upB(); upC(); });
+</script>
+</body></html>

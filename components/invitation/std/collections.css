@@ -1,0 +1,459 @@
+/* Save the date des six autres collections mariage (21 nov. 2026, choix de Glad sur la planche docs/maquettes/save-the-date-mariages.*).
+   Modules : cygnes.js (.sc), jardin.js (.sj), appel.js (.sa), origami.js (.so), velours.js (.sv), dot.js (.sk). Socle commun : std.css. */
+
+/* ---------- Fond en image : cover sur téléphone, pleine hauteur au centre sur écran large (repères partagés avec c.map) ---------- */
+.sd-col .sd-bg1{inset:0;background-image:var(--bgimg)}
+.sd-col.is-wide .sd-bg::before{content:"";position:absolute;inset:-30px;background:var(--bgimg) center/cover;filter:blur(16px) brightness(1.02)}
+.sd-col.is-wide .sd-bg1{inset:0 auto 0 50%;width:auto;height:100%;aspect-ratio:var(--bgar);translate:-50% 0;background-size:100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(90deg,transparent,#000 14%,#000 86%,transparent)}
+.sd-cygnes .sd-stage,.sd-jardin .sd-stage,.sd-appel .sd-stage,.sd-origami .sd-stage,.sd-velours .sd-stage,.sd-dot .sd-stage{perspective:none}
+.sd .sd-card.sj-bfly,.sd .sd-card.sc-touch{position:absolute}
+
+/* =====================================================================================================================
+   Lac aux cygnes : le reflet du lac
+   ===================================================================================================================== */
+.sd-cygnes{--ink:#6d3b45;--muted:#8d5f66;--gold:#B0606F;--gold2:#9c5462;--card:rgba(255,246,246,.86);--line:rgba(201,140,151,.45)}
+.sd-cygnes .sd-bg{background:#f3dcdc}
+.sd-cygnes .sd-bg2{inset:0;background:radial-gradient(ellipse 70% 40% at 50% 34%,rgba(255,246,246,.55),transparent 70%)}
+.sd-cygnes .sd-stage{display:block}
+.sc{position:absolute;inset:0}
+.sc-top{position:absolute;left:50%;top:var(--ny,14svh);translate:-50% 0;width:var(--sw,86vw);display:grid;justify-items:center;gap:8px;text-align:center}
+.sc .sd-k{color:#a4626e}
+.sc .sd-names{color:#7d4350;text-shadow:0 0 22px rgba(255,244,244,.95),0 0 4px rgba(255,244,244,.8)}
+.sc-line{margin:2px 0 0;font:italic 400 1.12rem/1.4 "Cormorant Garamond",Georgia,serif;color:#8d5f66;transition:opacity .8s}
+.sc.is-rise .sc-line{opacity:0}
+.sc-water{position:absolute;pointer-events:none;mix-blend-mode:multiply;filter:blur(.4px)}
+.sc-touch{z-index:2;border-radius:50%;cursor:pointer}
+.sc-touch:focus-visible{outline:2px solid #B0606F;outline-offset:-6px}
+.sc-date{position:absolute;left:50%;top:var(--dy,40svh);width:var(--sw,86vw);display:grid;justify-items:center;gap:0;text-align:center;opacity:0;
+  translate:-50% calc(var(--rise,300px) - 50%);transform:perspective(700px) rotateX(-88deg);transform-origin:50% 100%;pointer-events:none}
+.sc-date{scale:var(--dk,1)}
+.sc.is-rise .sc-date{opacity:1;translate:-50% -50%;transform:none;transition:translate 1.9s cubic-bezier(.2,.7,.15,1),transform 1.4s cubic-bezier(.3,.6,.2,1),opacity .9s ease}
+.sc-date b{font:italic 400 clamp(5rem,26vw,6.6rem)/.9 "Cormorant Garamond",Georgia,serif}
+.sc-date span{font:400 clamp(2.2rem,10vw,2.8rem)/1 "Pinyon Script",cursive;margin-top:-.1em}
+.sc-date em{font:500 .86rem/1.6 "Jost",sans-serif;font-style:normal;letter-spacing:.5em;padding-left:.5em;margin-top:6px}
+.sc-date b,.sc-date span,.sc-date em{background:linear-gradient(110deg,#9a5060 10%,#d9a07e 35%,#f1d2b0 50%,#c98a78 65%,#9a5060 90%) 0 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 10px rgba(255,244,240,.9))}
+.sc.is-rise .sc-date b,.sc.is-rise .sc-date span{animation:sd-shine 5s 2s linear infinite}
+.sc-date .sd-time{color:#8d5f66;margin-top:4px}
+.sc-petals{position:fixed;inset:0;z-index:2;overflow:hidden;pointer-events:none}
+.sc-petals i{position:absolute;top:-4%;left:var(--x);width:calc(14px * var(--s));height:calc(11px * var(--s));border-radius:80% 8% 80% 16%;rotate:var(--r);
+  background:radial-gradient(ellipse at 30% 30%,#fff0f1,#f0b2ba 62%,#d98a97);box-shadow:0 2px 4px rgba(150,70,85,.18);animation:sc-fall var(--t) var(--d) linear forwards;opacity:0}
+@keyframes sc-fall{0%{opacity:0;transform:translate(0,0) rotate(0)}8%{opacity:.95}30%{transform:translate(26px,30vh) rotate(160deg)}60%{transform:translate(-18px,62vh) rotate(300deg)}100%{opacity:.85;transform:translate(14px,108vh) rotate(460deg)}}
+/* Brume de l'aube sur le lac : elle se lève au toucher ; l'aube se réchauffe */
+.sd-cygnes .sd-bg1{filter:saturate(.72) brightness(.93) contrast(.94);transition:filter 3.5s ease}
+.sd-cygnes.sc-dawn .sd-bg1{filter:none}
+.sd-cygnes .sd-bg2{transition:background 3s}
+.sd-cygnes.sc-dawn .sd-bg2{background:radial-gradient(ellipse 70% 40% at 50% 34%,rgba(255,246,246,.55),transparent 70%),radial-gradient(ellipse 80% 16% at 50% 63%,rgba(255,226,196,.45),transparent 70%)}
+.sc-mist{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.sc-mist i{position:absolute;left:-30%;width:160%;height:26svh;top:calc(var(--wy,70svh) - 18svh);border-radius:50%;background:radial-gradient(closest-side,rgba(255,252,252,.95),rgba(255,250,250,.6) 50%,transparent);filter:blur(8px);
+  animation:sc-drift 14s ease-in-out infinite alternate;transition:opacity 2.6s ease,translate 3.2s cubic-bezier(.4,0,.2,1)}
+.sc-mist i:nth-child(2){top:calc(var(--wy,70svh) - 34svh);height:20svh;opacity:.75;animation-duration:18s;animation-direction:alternate-reverse}
+.sc-mist i:nth-child(3){top:calc(var(--wy,70svh) - 2svh);height:22svh;animation-duration:11s}
+.sc-mist i:nth-child(4){top:calc(var(--wy,70svh) - 52svh);height:18svh;opacity:.45;animation-duration:20s}
+@keyframes sc-drift{to{transform:translateX(12%)}}
+.sc.is-lift .sc-mist i{opacity:0;translate:0 -22svh}
+.sc.is-lift .sc-mist i:nth-child(2n){translate:30% -14svh}
+.sc-glit{position:absolute;pointer-events:none;mix-blend-mode:screen}
+/* Défilement : chaque section remonte de l'eau (flou de l'eau qui se dissipe, ronds qui s'effacent à la surface) */
+.sd-cygnes .sd-rv{position:relative;opacity:calc(.15 + var(--v,1) * .85);translate:0 calc((1 - var(--v,1)) * 80px);transform-origin:50% 100%;
+  transform:scaleY(calc(.86 + var(--v,1) * .14));filter:blur(calc((1 - var(--v,1)) * 5px)) saturate(calc(.6 + var(--v,1) * .4))}
+.sd-cygnes .sd-rv::after{content:"";position:absolute;left:50%;bottom:-8px;width:calc(50% + var(--v,1) * 70%);height:22px;translate:-50% 0;border-radius:50%;pointer-events:none;
+  box-shadow:0 0 0 1px rgba(255,255,255,.85),0 0 0 9px rgba(255,255,255,.25),0 0 0 18px rgba(255,255,255,.1);opacity:calc((1 - var(--v,1)) * 1.6)}
+.sd-cygnes .sd-hint,.sd-cygnes .sd-cue{color:#6d3b45;font-weight:500;text-shadow:0 0 10px #fff4f4,0 0 18px #fff4f4,0 0 3px #fff4f4}
+.sd-cygnes .sd-sec{background:url(/img/1a-papier.webp) center/cover;box-shadow:0 14px 30px -12px rgba(120,60,70,.35);-webkit-backdrop-filter:none;backdrop-filter:none}
+.sd-cygnes .sd-photo{background:none;box-shadow:none}
+.sd-cygnes .sd-sec h2{color:#9c5462}
+.sd-cygnes .sd-frame{border-radius:999px 999px 8px 8px;border:9px solid #fbeaea;box-shadow:0 0 0 1px #C98C97,0 22px 40px -16px rgba(120,60,70,.45);background:#f6e0e0}
+.sd-cygnes .sd-count b{color:#9c5462}
+.sd-cygnes .sd-btn{background:linear-gradient(120deg,#c98c97,#f3d3cf 50%,#c98c97);color:#5a2a33}
+.sd-cygnes .sd-btn.ghost{background:transparent;color:#7d4350}
+.sd-cygnes .sd-footer p{color:#7d4350}
+.sd-cygnes .sd-snd{background:rgba(255,246,246,.75);color:#7d4350}
+
+/* =====================================================================================================================
+   Le jardin secret : le papillon posé
+   ===================================================================================================================== */
+.sd-jardin{--ink:#3f4a36;--muted:#6c735f;--gold:#b08d57;--gold2:#9a7a45;--card:rgba(253,251,245,.82);--line:rgba(176,141,87,.42)}
+.sd-jardin .sd-bg{background:#e8ead8}
+.sd-jardin .sd-bg1{background-image:url(/img/jardin-portail-ouvert.webp);filter:blur(3px) saturate(.95) brightness(1.04)}
+.sd-jardin .sd-bg2{inset:0;background:radial-gradient(ellipse 70% 52% at 50% 50%,rgba(255,253,246,.5),rgba(255,253,246,.12) 70%)}
+.sj{position:relative;display:grid;place-items:center;width:100%}
+.sj-card{position:relative;width:min(82vw,340px,calc((100svh - 190px) * .7));aspect-ratio:5/7;box-sizing:border-box;padding:12% 9% 10%;display:grid;justify-items:center;align-content:center;gap:6px;text-align:center;
+  background:url(/img/appel-papier-clair.webp) center/cover;border-radius:3px;box-shadow:0 30px 50px -22px rgba(50,60,30,.55),0 2px 4px rgba(50,60,30,.12)}
+.sj-card::before{content:"";position:absolute;inset:4.5%;border:1px solid rgba(176,141,87,.7);box-shadow:inset 0 0 0 3px rgba(255,255,255,.4),inset 0 0 0 4px rgba(176,141,87,.45);pointer-events:none}
+.sj .sd-k{color:#9a7a45}
+.sj-line{margin:0;font:italic 400 1.02rem/1.3 "Cormorant Garamond",Georgia,serif;color:#7d8a6c}
+.sj .sd-names{color:#3f4a36;font-size:clamp(2rem,9.4vw,2.6rem)}
+.sj-slot{position:relative;display:grid;justify-items:center;gap:4px;margin-top:14px;min-height:5.4rem;align-content:center}
+.sj-date{margin:0;font:400 clamp(1.45rem,6.6vw,1.8rem)/1 "Italiana",serif;letter-spacing:.16em;padding-left:.16em;white-space:nowrap;opacity:0;transition:opacity 1.4s ease;
+  background:linear-gradient(110deg,#4e5872 8%,#7f97ab 26%,#c9c2dc 40%,#7c6a9a 54%,#6f949b 68%,#545b78 90%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 1px 0 rgba(255,255,255,.9)) drop-shadow(0 0 6px rgba(200,210,240,.5))}
+.sj-venue{margin:0;font:italic 400 .98rem/1.3 "Cormorant Garamond",Georgia,serif;color:#6c735f;opacity:0;transition:opacity 1s .6s}
+.sj .sd-time{opacity:0;transition:opacity 1s .9s}
+.sj.is-gold .sj-date,.sj.is-gold .sj-venue,.sj.is-gold .sd-time{opacity:1}
+.sj.is-gold .sj-date{animation:sd-shine 4.5s 1s linear infinite}
+.sj-bfly{z-index:3;left:50%;top:60%;width:clamp(120px,36vw,158px);aspect-ratio:360/224;cursor:pointer;perspective:600px;filter:drop-shadow(0 10px 8px rgba(40,50,25,.28))}
+.sj-fly{position:absolute;inset:0;display:block;perspective:500px;transform:rotateX(34deg)}
+.sj-w{position:absolute;top:0;width:50%;height:100%;background:url(/img/jardin-papillon-blanc.webp) no-repeat;background-size:200% 100%;animation:sj-rest 3.2s ease-in-out infinite}
+.sj-wl{left:0;background-position:0 0;transform-origin:100% 50%}
+.sj-wr{right:0;background-position:100% 0;transform-origin:0 50%;animation-name:sj-rest-r}
+/* Il dort : les ailes respirent lentement */
+@keyframes sj-rest{0%,100%{transform:rotateY(4deg)}50%{transform:rotateY(38deg)}}
+@keyframes sj-rest-r{0%,100%{transform:rotateY(-4deg)}50%{transform:rotateY(-38deg)}}
+.sj-w{animation-duration:5.2s!important}
+.sj-bfly.is-flying .sj-w{animation-duration:.17s!important}
+.sj-bfly.is-flying{transition:none;pointer-events:none}
+.sj-bfly.is-flying .sj-wl{animation:sj-flap .17s ease-in-out infinite alternate}
+.sj-bfly.is-flying .sj-wr{animation:sj-flap-r .17s ease-in-out infinite alternate}
+@keyframes sj-flap{from{transform:rotateY(8deg)}to{transform:rotateY(74deg)}}
+@keyframes sj-flap-r{from{transform:rotateY(-8deg)}to{transform:rotateY(-74deg)}}
+.sj-bfly.is-gone{display:none}
+.sj-dust{position:fixed;inset:0;width:100%;height:100%;z-index:4;pointer-events:none}
+/* Taches de soleil filtrées par les feuilles : à l'ombre au début, le soleil perce au réveil du papillon */
+.sd-jardin .sd-bg1{transition:filter 3s}
+.sd-jardin:not(.sj-sunny) .sd-bg1{filter:blur(3px) saturate(.75) brightness(.86) hue-rotate(-6deg)}
+.sj-sun{position:fixed;inset:-10%;z-index:2;pointer-events:none;mix-blend-mode:soft-light;opacity:.35;transition:opacity 3s ease;
+  background:radial-gradient(ellipse 9% 6% at 22% 30%,rgba(255,246,214,.95),transparent 70%),radial-gradient(ellipse 6% 4% at 31% 36%,rgba(255,246,214,.9),transparent 70%),
+    radial-gradient(ellipse 12% 7% at 70% 24%,rgba(255,246,214,.95),transparent 70%),radial-gradient(ellipse 7% 5% at 62% 58%,rgba(255,246,214,.9),transparent 70%),
+    radial-gradient(ellipse 10% 6% at 38% 72%,rgba(255,246,214,.95),transparent 70%),radial-gradient(ellipse 5% 4% at 80% 78%,rgba(255,246,214,.85),transparent 70%),
+    radial-gradient(ellipse 8% 5% at 50% 46%,rgba(255,246,214,.9),transparent 70%);
+  animation:sj-leaves 9s ease-in-out infinite alternate}
+.sd-jardin.sj-sunny .sj-sun{opacity:1}
+@keyframes sj-leaves{0%{transform:translate(0,0) rotate(0)}35%{transform:translate(2%,-1%) rotate(.6deg)}70%{transform:translate(-1.5%,1.5%) rotate(-.4deg)}100%{transform:translate(1%,.5%) rotate(.3deg)}}
+/* Défilement : chaque section éclot depuis son centre (corolle qui s'ouvre), le soleil des feuilles joue dessus */
+.sd-jardin .sd-rv{opacity:1;translate:none;clip-path:circle(calc(8% + var(--v,1) * 70%) at 50% 50%);transform:scale(calc(.8 + var(--v,1) * .2)) rotate(calc((1 - var(--v,1)) * -8deg))}
+.sd-jardin .sd-sec:not(.sd-photo){position:relative;overflow:hidden}
+.sd-jardin .sd-sec:not(.sd-photo)::after{content:"";position:absolute;inset:-20%;pointer-events:none;mix-blend-mode:soft-light;
+  background:radial-gradient(ellipse 18% 10% at 25% 30%,rgba(255,246,214,.9),transparent 70%),radial-gradient(ellipse 14% 9% at 72% 62%,rgba(255,246,214,.85),transparent 70%);animation:sj-leaves 7s ease-in-out infinite alternate}
+.sd-jardin .sd-hint,.sd-jardin .sd-cue{color:#2f3a26;font-weight:500;text-shadow:0 0 10px #fffdf6,0 0 18px #fffdf6,0 0 3px #fffdf6}
+.sd-jardin .sd-sec h2{color:#5d6b4c}
+.sd-jardin .sd-frame{border-radius:50%;border:8px solid #fbf8ef;box-shadow:0 0 0 1px #b08d57,0 22px 40px -16px rgba(50,60,30,.45);background:#eef0e2}
+.sd-jardin .sd-count b{color:#9a7a45}
+.sd-jardin .sd-btn{background:linear-gradient(120deg,#b9c4a4,#eef1e2 50%,#b9c4a4);color:#2f3a26}
+.sd-jardin .sd-btn.ghost{background:transparent;color:#3f4a36}
+.sd-jardin .sd-footer p{color:#3f4a36}
+.sd-jardin .sd-snd{background:rgba(253,251,245,.75);color:#3f4a36}
+
+/* =====================================================================================================================
+   Appel entrant : l'agenda gravé
+   ===================================================================================================================== */
+.sd-appel{--ink:#2f2a24;--muted:#6f655a;--gold:#A8884F;--gold2:#8c6c36;--card:rgba(255,253,248,.84);--line:rgba(168,136,79,.4)}
+.sd-appel .sd-bg{background:#f4efe6}
+.sd-appel .sd-bg2{inset:0;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(255,253,248,.4),transparent 70%)}
+.sa{display:grid;justify-items:center;gap:14px;width:100%;text-align:center}
+.sa-head{display:grid;justify-items:center;gap:4px}
+.sa-std{margin:0;font:400 clamp(2.6rem,12vw,3.2rem)/1.05 "Pinyon Script",cursive;padding:0 .2em;clip-path:inset(0 100% 0 0);
+  background:linear-gradient(110deg,#8c6c36 10%,#d9bd84 40%,#f4e3b8 50%,#b8955e 62%,#8c6c36 90%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sa.is-written .sa-std{clip-path:inset(0 0 0 0);transition:clip-path 1.3s cubic-bezier(.5,0,.3,1);animation:sd-shine 5s 1.4s linear infinite}
+.sa-names{margin:0;font:500 .78rem/1.4 "Jost",sans-serif;letter-spacing:.36em;padding-left:.36em;text-transform:uppercase;color:#5a4f43}
+.sa-names i{font-style:normal;color:#A8884F}
+.sa-cal{position:relative;width:min(84vw,330px,calc((100svh - 300px) * .9));cursor:default;perspective:1200px;padding-top:12px}
+.sa-rings{position:absolute;z-index:20;top:0;left:0;right:0;display:flex;justify-content:center;gap:42%;pointer-events:none}
+.sa-rings i{width:12px;height:24px;border-radius:7px;border:2px solid #b8955e;background:linear-gradient(90deg,#8c6c36,#f1dfb0,#a8884f);box-shadow:0 2px 3px rgba(60,40,10,.3)}
+.sa-stack{display:grid}
+.sa-page{grid-area:1/1;position:relative;padding:26px 16px 18px;border-radius:6px;background:linear-gradient(180deg,#fffdf8,#fbf6ec);
+  box-shadow:0 0 0 1px rgba(168,136,79,.28),inset 0 0 0 5px #fffdf8,inset 0 0 0 6px rgba(168,136,79,.35),0 26px 40px -24px rgba(60,45,20,.5);
+  transform-origin:50% 0;transition:transform .55s cubic-bezier(.5,0,.75,.4),opacity .5s .15s ease-in;backface-visibility:hidden}
+.sa-page.is-gone{transform:rotateX(108deg);opacity:0;pointer-events:none}
+.sa-month{margin:0;font:500 clamp(1.9rem,8.6vw,2.3rem)/1.05 "Cormorant Garamond",Georgia,serif;text-transform:capitalize;color:#2f2a24}
+.sa-year{margin:8px 0 12px;font:500 .7rem/1 "Jost",sans-serif;letter-spacing:.4em;padding-left:.4em;color:#A8884F}
+.sa-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:2px 0;font:400 1.02rem/2.05 "Cormorant Garamond",Georgia,serif;color:#4a4036}
+.sa-grid i{font-style:normal}
+.sa-heads b{font:500 .62rem/2 "Jost",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#9a8c78}
+.sa-day{position:relative;padding:0;border:0;background:none;font:inherit;color:#2f2a24;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sa-day span{position:relative;z-index:1}
+.sa-day::before{content:"";position:absolute;left:50%;top:50%;width:2.1em;height:2.1em;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle,rgba(216,184,120,.38),transparent 70%);opacity:0}
+.sa.is-ready:not(.is-circled) .sa-day::before{animation:sa-glow 1.8s ease-in-out infinite}
+@keyframes sa-glow{50%{opacity:1;scale:1.18}}
+.sa-day:focus-visible{outline:2px solid #A8884F;outline-offset:2px;border-radius:50%}
+.sa-day svg{position:absolute;left:50%;top:50%;width:2.9em;height:2.4em;translate:-50% -50%;overflow:visible;pointer-events:none}
+.sa-day path{fill:none;stroke:#A8884F;stroke-width:2.4;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 1px rgba(140,108,54,.4))}
+.sa.is-circled .sa-day path{stroke-dashoffset:0;transition:stroke-dashoffset .95s cubic-bezier(.4,0,.3,1)}
+.sa-when{margin:0;max-width:30ch;font:italic 400 1.1rem/1.4 "Cormorant Garamond",Georgia,serif;color:#6f655a;opacity:0;translate:0 6px;transition:opacity .9s .3s,translate .9s .3s}
+.sa-add{margin-top:0;opacity:0;translate:0 8px;pointer-events:none;transition:opacity .9s .9s,translate .9s .9s}
+.sa.is-written .sa-when,.sa.is-written .sa-add{opacity:1;translate:0 0}
+.sa.is-written .sa-add{pointer-events:auto}
+.sd-appel .sd-sec h2{font:500 clamp(1.6rem,7vw,2rem)/1.2 "Cormorant Garamond",Georgia,serif;color:#2f2a24}
+.sd-appel .sd-frame{border-radius:6px;border:10px solid #fffdf8;box-shadow:0 0 0 1px rgba(168,136,79,.5),0 22px 40px -16px rgba(60,45,20,.4);background:#efe8dc}
+.sd-appel .sd-count b{color:#8c6c36}
+.sd-appel .sd-btn.ghost{color:#2f2a24}
+.sd-appel .sd-footer p{color:#2f2a24}
+/* La lumière d'une fenêtre (carreaux et croisillons) balaie la page à chaque mois tourné (--t de 0 à 1) */
+.sa-window{position:fixed;left:-60vw;top:-10svh;width:120vw;height:130svh;z-index:2;pointer-events:none;mix-blend-mode:soft-light;
+  transform:translateX(calc(var(--t,1) * 70vw)) skewX(-16deg);transition:transform .7s cubic-bezier(.3,.6,.3,1);
+  background:linear-gradient(90deg,transparent 0 6%,rgba(255,244,214,.95) 6% 26%,rgba(80,60,30,.6) 26% 28%,rgba(255,244,214,.95) 28% 48%,transparent 48%),
+    linear-gradient(0deg,transparent 0 38%,rgba(80,60,30,.55) 38% 40%,transparent 40%);
+  -webkit-mask:linear-gradient(90deg,transparent,#000 12%,#000 44%,transparent 54%);mask:linear-gradient(90deg,transparent,#000 12%,#000 44%,transparent 54%);filter:blur(5px)}
+.sa-window{transition:transform .7s cubic-bezier(.3,.6,.3,1),opacity 1.6s}
+.sa.is-ready .sa-window{opacity:.6}
+.sa-page{transition-duration:.26s!important}
+/* Défilement : chaque section est une page d'éphéméride qui se rabat depuis ses anneaux */
+.sd-appel .sd-rv{opacity:1;translate:none}
+.sd-appel .sd-sec{position:relative;transform-origin:50% 0;transform:perspective(1000px) rotateX(calc((1 - var(--v,1)) * -105deg));
+  box-shadow:0 0 0 1px var(--line),0 calc(var(--v,1) * 24px) 34px -22px rgba(60,45,20,.5)}
+.sd-appel .sd-sec:not(.sd-photo)::before{content:"";position:absolute;top:-8px;left:50%;width:46%;height:20px;translate:-50% 0;
+  background:radial-gradient(circle 6px at 8px 10px,transparent 4px,#b8955e 4.5px,#f1dfb0 5.5px,transparent 6.5px),radial-gradient(circle 6px at calc(100% - 8px) 10px,transparent 4px,#b8955e 4.5px,#f1dfb0 5.5px,transparent 6.5px)}
+.sd-appel .sd-sec::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(180deg,rgba(60,45,20,.5),rgba(60,45,20,.1));opacity:calc(1 - var(--v,1))}
+.sd-appel .sd-photo{transform:perspective(1000px) rotateX(calc((1 - var(--v,1)) * -60deg))}
+.sd-appel .sd-hint,.sd-appel .sd-cue{color:#6f655a}
+.sd-appel .sd-snd{background:rgba(255,253,248,.8);color:#2f2a24}
+
+/* =====================================================================================================================
+   Origami : le sceau de lumière (21 nov. 2026, proposition C). Pénombre, rai de lumière, sceau qui se fissure, éclat, feuille ivoire.
+   ===================================================================================================================== */
+.sd-origami{--ink:#2B2419;--muted:#7a6a58;--gold:#b08d57;--gold2:#94713b;--card:rgba(253,250,243,.84);--line:rgba(176,141,87,.4)}
+.sd-origami .sd-bg{background:radial-gradient(ellipse 70% 45% at 50% 58%,#2a1d10,#120d08 70%) #120d08}
+.sd-origami .sd-bg1{inset:0;background:url(/img/origami-papier.webp) 0 0/420px #EFE8DC;opacity:0;transition:opacity 1.6s ease .2s}
+.sd-origami .sd-bg2{inset:0;background:radial-gradient(ellipse 90% 60% at 50% 20%,rgba(255,252,244,.5),transparent 70%);opacity:0;transition:opacity 1.6s ease .2s}
+.sd-origami.so-lit .sd-bg1,.sd-origami.so-lit .sd-bg2{opacity:1}
+.so{display:grid;justify-items:center;gap:10px;width:100%;text-align:center}
+.so-head{position:relative;z-index:3;display:grid;justify-items:center;gap:6px;transition:opacity .8s,transform .8s}
+.so .sd-k{color:#c9a866}
+.so .sd-names{color:#e6d3ab;text-shadow:0 0 18px rgba(255,200,120,.35)}
+.so-sup{margin:6px 0 0;font:italic 400 1.1rem/1.4 "Cormorant Garamond",Georgia,serif;color:rgba(240,222,186,.78);opacity:0;animation:so-in 1.8s ease .8s forwards}
+@keyframes so-in{to{opacity:1}}
+.so.is-burst .so-head{opacity:0;transform:translateY(-14px)}
+
+.so-wrap{--W:min(80vw,340px,calc((100svh - 300px) * 1.24));position:relative;width:var(--W);aspect-ratio:900/728;margin-top:min(6svh,40px)}
+.so-blk{position:absolute;left:0;top:50%;width:100%;translate:0 -50%;display:block;pointer-events:none;-webkit-user-drag:none;transition:opacity .7s ease,transform 1.2s cubic-bezier(.3,.6,.2,1),filter 1s}
+.so-blk.is-closed{filter:brightness(.36) contrast(1.15) sepia(.15);animation:so-breathe 3.2s ease-in-out infinite}
+@keyframes so-breathe{50%{filter:brightness(.46) contrast(1.15) sepia(.15)}}
+.so-blk.is-open{opacity:0;transform:scale(.92)}
+/* Rai de lumière qui tombe sur le sceau, et halo doré */
+.so-cone{position:absolute;left:50%;bottom:52%;width:calc(var(--W) * 1.1);height:min(60svh,520px);translate:-50% 0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(180deg,rgba(255,232,190,0),rgba(255,232,190,.2));clip-path:polygon(45% 0,55% 0,88% 100%,12% 100%);filter:blur(5px);animation:so-flick 5s ease-in-out infinite}
+@keyframes so-flick{40%{opacity:.8}55%{opacity:.62}70%{opacity:.9}}
+.so-glow{position:absolute;left:50%;top:40%;width:calc(var(--W) * .7);aspect-ratio:1;translate:-50% -50%;border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,210,140,.5),rgba(255,190,110,.15) 60%,transparent);filter:blur(10px);animation:so-pulse 2.6s ease-in-out infinite}
+@keyframes so-pulse{50%{opacity:.6;transform:scale(.9)}}
+
+/* Le sceau : la photo du médaillon, initiales gravées, fissures de lumière (SVG) */
+.so-seal{position:absolute;left:50%;top:40%;width:calc(var(--W) * .34);aspect-ratio:1;translate:-50% -50%;z-index:4;border:0;padding:0;border-radius:50%;cursor:pointer;
+  background:url(/img/origami-medaillon.webp) center/100%;box-shadow:0 0 28px rgba(255,205,130,.45),0 14px 18px -6px rgba(0,0,0,.7);display:grid;place-items:center;transition:box-shadow .4s,opacity .12s}
+.so-seal:focus-visible{outline:1.5px solid #e6c98d;outline-offset:6px}
+.so-mono{font:400 calc(var(--W) * .075)/1 "Pinyon Script",cursive;color:#6b4f1c;white-space:nowrap;text-shadow:0 1px 0 rgba(255,236,170,.75),0 -1px 1px rgba(70,48,14,.55)}
+.so-mono i{font-style:normal;font-size:.62em;margin:0 .05em}
+.so-seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.so-seal path{fill:none;stroke:#fff6dc;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 2px #ffe2a0) drop-shadow(0 0 7px #ffb850)}
+.so.is-k1 .so-seal path.k1,.so.is-k2 .so-seal path.k2,.so.is-k3 .so-seal path.k3{stroke-dashoffset:0;transition:stroke-dashoffset .38s cubic-bezier(.2,.8,.2,1)}
+.so.is-k1 .so-seal{box-shadow:0 0 36px rgba(255,214,150,.65),0 14px 18px -6px rgba(0,0,0,.7)}
+.so.is-k2 .so-seal{box-shadow:0 0 52px rgba(255,220,160,.85),0 14px 18px -6px rgba(0,0,0,.7)}
+.so.is-k3 .so-seal{box-shadow:0 0 80px rgba(255,228,170,1),0 0 20px rgba(255,240,200,1)}
+.so.is-k2 .so-glow{opacity:1;animation:none;transform:scale(1.2)}.so.is-k3 .so-glow{opacity:1;animation:none;transform:scale(1.5);transition:transform .4s}
+.so.is-shake .so-seal{animation:so-shake .28s}
+@keyframes so-shake{25%{translate:calc(-50% - 2px) calc(-50% + 1px)}50%{translate:calc(-50% + 2px) calc(-50% - 1px)}75%{translate:calc(-50% - 1px) -50%}}
+/* Trois points sous le bloc : combien de touchers restent */
+.so-dots{position:absolute;left:50%;top:calc(100% + 14px);translate:-50% 0;display:flex;gap:9px;transition:opacity .5s}
+.so-dots i{width:6px;height:6px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(232,208,160,.6);transition:background .3s,box-shadow .3s}
+.so.is-k1 .so-dots i:nth-child(1),.so.is-k2 .so-dots i:nth-child(-n+2),.so.is-k3 .so-dots i{background:#e9cf96;box-shadow:0 0 8px rgba(255,214,150,.9)}
+.so.is-burst .so-dots{opacity:0}
+
+/* L'éclat : éclats du sceau, éclair, rayons */
+.so-shards{position:absolute;left:50%;top:40%;z-index:5;pointer-events:none}
+.so-shards i{position:absolute;width:calc(var(--W) * .12);aspect-ratio:1;translate:-50% -50%;opacity:0;background:url(/img/origami-medaillon.webp) 50% 50%/calc(var(--W) * .34);clip-path:polygon(50% 0,100% 38%,72% 100%,8% 82%)}
+.so.is-burst .so-seal{opacity:0;pointer-events:none}
+.so.is-burst .so-shards i{animation:so-shard 1.5s cubic-bezier(.15,.7,.3,1) forwards}
+@keyframes so-shard{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.35)}}
+.so-flash{position:fixed;inset:0;z-index:6;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 50%,#fffaf0 0,#ffe7b0 26%,rgba(255,210,140,0) 70%)}
+.so.is-burst .so-flash{animation:so-flash 1.6s ease-out forwards}
+@keyframes so-flash{0%{opacity:0;transform:scale(.2)}16%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2.2)}}
+.so-rays{position:absolute;left:50%;top:40%;width:1000px;height:1000px;margin:-500px 0 0 -500px;z-index:1;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(rgba(255,226,160,.36) 0 4deg,rgba(255,226,160,0) 4deg 15deg);-webkit-mask:radial-gradient(circle,#000,transparent 60%);mask:radial-gradient(circle,#000,transparent 60%)}
+.so.is-burst .so-rays{animation:so-rays 3.4s ease-out forwards}
+@keyframes so-rays{0%{opacity:0;transform:scale(.3)}22%{opacity:1}100%{opacity:0;transform:scale(1.2) rotate(42deg)}}
+.so.is-burst .so-cone{opacity:0;animation:none;transition:opacity .4s}
+.so.is-burst .so-blk.is-closed{animation:none;filter:brightness(1.35) drop-shadow(0 0 40px rgba(255,214,150,.95))}
+.so.is-unfold .so-blk.is-closed{opacity:0;transform:scale(1.12)}
+.so.is-unfold .so-blk.is-open{opacity:1;transform:scale(1.18) rotate(-3deg);filter:brightness(1.2) drop-shadow(0 0 46px rgba(255,214,150,.85))}
+.so.is-card .so-blk,.so.is-card .so-blk.is-open,.so.is-card .so-glow{opacity:0}
+
+/* La feuille dépliée, de face : papier en relief à plat, double filet d'or, date dorée traversée d'un reflet */
+.so-card{position:absolute;left:50%;top:calc(50% - min(11svh,96px));width:min(86vw,340px);translate:-50% -50%;z-index:3;padding:clamp(26px,5svh,40px) 20px clamp(24px,4svh,34px);text-align:center;
+  background:url(/img/origami-relief-plat-v.webp) center/cover,#F8F3EA;
+  box-shadow:0 34px 60px -24px rgba(60,40,15,.6),inset 0 0 0 7px #F8F3EA,inset 0 0 0 8px #C9A866,inset 0 0 0 11px #F8F3EA,inset 0 0 0 11.6px rgba(201,168,102,.7);
+  opacity:0;transform:perspective(900px) rotateX(28deg) scale(.6);pointer-events:none;transition:opacity 1s ease,transform 1.5s cubic-bezier(.2,.8,.2,1)}
+.so.is-card .so-card{opacity:1;transform:none;pointer-events:auto}
+.so-card .sd-k{color:#8a6a3a}
+.so-card .sd-names{margin-top:8px;color:var(--ink);text-shadow:none;font-size:clamp(2rem,9vw,2.6rem)}
+.so-day{margin:12px 0 0;font:400 clamp(4rem,19vw,5.2rem)/1 "Italiana",serif;background:linear-gradient(100deg,#8a6a30 0%,#c9a560 30%,#fff3cf 45%,#c9a560 60%,#8a6a30 100%) 200% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.so.is-card .so-day{animation:so-sheen 2.8s ease 1s forwards}
+@keyframes so-sheen{to{background-position:-60% 0}}
+.so-my{margin:4px 0 0;font:500 .7rem "Jost",sans-serif;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:var(--ink)}
+.so-sub{margin:12px 0 0;font:italic 400 1.08rem/1.4 "Cormorant Garamond",Georgia,serif;color:#5a4630}
+.so-card>*{opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.so.is-card .so-card>*{opacity:1;transform:none}
+.so.is-card .so-card>:nth-child(2){transition-delay:.35s}.so.is-card .so-card>:nth-child(3){transition-delay:.6s}.so.is-card .so-card>:nth-child(4){transition-delay:.8s}.so.is-card .so-card>:nth-child(5){transition-delay:1.05s}
+/* Aperçu de l'éditeur / mouvement réduit : la feuille directement */
+.so.is-still *,.so.is-still{transition:none !important;animation:none !important}
+.so.is-still .so-shards,.so.is-still .so-flash,.so.is-still .so-rays{display:none}
+@media (max-height:560px){.so-card{padding:18px 18px 16px}.so-card .sd-names{font-size:1.8rem}.so-day{font-size:3.4rem;margin-top:6px}.so-sub{margin-top:6px}}
+.sd-origami .sd-hint{color:rgba(240,222,186,.85);text-shadow:0 0 12px rgba(0,0,0,.6)}
+.sd-origami .sd-cue{color:#5c4a38}
+.sd-origami .sd-sec{background:url(/img/origami-papier.webp) 0 0/420px #F8F3EA;box-shadow:0 1px 2px rgba(70,48,22,.12),0 26px 40px -24px rgba(70,48,22,.5),inset 0 0 0 6px #F8F3EA,inset 0 0 0 7px rgba(201,168,102,.6);-webkit-backdrop-filter:none;backdrop-filter:none;border-radius:2px}
+.sd-origami .sd-photo{background:none;box-shadow:none}
+.sd-origami .sd-sec h2{font:400 clamp(1.7rem,7.4vw,2.1rem)/1.15 "Italiana",serif;color:var(--ink)}
+.sd-origami .sd-frame{border-radius:2px;border:10px solid #fbf6ea;box-shadow:0 0 0 1px rgba(176,141,87,.45),0 22px 40px -16px rgba(70,50,30,.45);background:#efe6d5}
+.sd-origami .sd-count b{color:#94713b}
+.sd-origami .sd-btn.ghost{color:var(--ink)}
+.sd-origami .sd-footer p{color:var(--ink)}
+.sd-origami .sd-snd{background:rgba(253,250,243,.8);color:#4a3a2c}
+
+/* =====================================================================================================================
+   Éclat de velours : l'écrin (3D CSS, en attendant les photos de Glad)
+   ===================================================================================================================== */
+.sd-velours{--ink:#f3dcb4;--muted:rgba(243,220,180,.74);--gold:#d8b878;--gold2:#f0d79e;--card:rgba(42,8,15,.74);--line:rgba(216,184,120,.45)}
+.sd-velours .sd-bg{background:#1d0508}
+.sd-velours .sd-bg1{background-image:url(/img/velours-serre.webp);filter:blur(2px) brightness(.42) saturate(.95)}
+.sd-velours .sd-bg2{inset:0;background:radial-gradient(ellipse 60% 44% at 50% 56%,rgba(255,196,130,.16),transparent 70%),radial-gradient(ellipse at 50% 50%,transparent 40%,rgba(12,2,4,.7))}
+.sv{position:relative;display:grid;justify-items:center;gap:6px;width:100%;text-align:center}
+.sv-head{display:grid;justify-items:center;gap:6px;position:relative}
+.sv .sd-k{color:#d8b878}
+.sv .sd-names{padding:0 .2em}
+.sv .sd-names,.sv-emb b{background:linear-gradient(110deg,#A9772A 15%,#FFF3C8 35%,#D8A64A 50%,#FFE7A3 65%,#A9772A 85%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sv-box{--W:min(66vw,272px,calc((100svh - 330px) * 1.05));--D:calc(var(--W) * .64);--Hb:calc(var(--W) * .3);--Hl:calc(var(--W) * .17);
+  position:relative;width:var(--W);height:calc(var(--Hb) + var(--Hl) + var(--D) * 1.02);perspective:1000px;perspective-origin:50% 10%;margin-top:4px}
+.sv-3d{position:absolute;left:0;bottom:calc(var(--Hb) * .2);width:100%;height:var(--Hb);transform-style:preserve-3d;transform:rotateX(-24deg)}
+.sv-face{position:absolute;left:0;width:100%;display:block}
+.sv-front,.sv-lid-top,.sv-lid-front{background:
+  url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 .5 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>"),
+  radial-gradient(120% 110% at 36% 12%,rgba(255,120,140,.26),transparent 58%),linear-gradient(180deg,#6a1424,#3c0812)}
+.sv-front{top:0;height:var(--Hb);transform:translateZ(calc(var(--D) / 2));border-radius:0 0 4px 4px;box-shadow:inset 0 2px 0 #b8924e,inset 0 3px 0 rgba(0,0,0,.4),inset 0 -14px 18px -10px rgba(0,0,0,.55)}
+.sv-clasp{position:absolute;left:50%;top:0;width:15%;height:22%;translate:-50% 0;border-radius:0 0 4px 4px;background:linear-gradient(90deg,#8c6a2e,#f3dca0 45%,#b8924e 60%,#8c6a2e);box-shadow:0 2px 3px rgba(0,0,0,.45)}
+.sv-inside{top:0;height:var(--D);transform-origin:50% 0;transform:translateZ(calc(var(--D) / 2)) rotateX(-90deg);
+  background:linear-gradient(180deg,transparent 46%,rgba(120,90,50,.38) 49.5%,rgba(255,250,240,.6) 51%,transparent 54%),linear-gradient(160deg,#f7eedc,#e6d6b8 45%,#fffaf0 60%,#ddcba8);box-shadow:inset 0 0 0 7px #4a0b17,inset 0 0 18px 7px rgba(60,20,10,.45)}
+.sv-plaque{position:absolute;left:17%;width:66%;top:calc(var(--Hl) * -.84);height:calc(var(--Hl) * .78);transform-origin:50% 100%;transform:translateZ(calc(var(--D) * -.06)) rotateX(14deg);
+  display:grid;place-items:center;border-radius:3px;overflow:hidden;background:linear-gradient(100deg,#8c6a2e,#e7cd8e 30%,#f8e7b6 46%,#c9a35e 62%,#a07c3a);box-shadow:inset 0 0 0 1px rgba(255,245,210,.6),inset 0 0 0 3px rgba(140,106,46,.6),0 2px 4px rgba(0,0,0,.4)}
+.sv-plaque span{font:500 clamp(.9rem,4.4vw,1.12rem)/1 "Cinzel",serif;letter-spacing:.14em;padding-left:.14em;white-space:nowrap;color:#6e4e1c;text-shadow:0 1px 0 rgba(255,244,214,.75),0 -1px 0 rgba(80,52,14,.35)}
+.sv-plaque::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,240,.75) 48%,transparent 62%) 0 0/300% 100%;background-position:120% 0;opacity:0}
+.sv.is-shine .sv-plaque::after{opacity:1;animation:sv-gloss 3.6s .2s ease-in-out infinite}
+@keyframes sv-gloss{0%{background-position:120% 0}60%,100%{background-position:-80% 0}}
+.sv-lid{position:absolute;left:0;top:0;width:100%;height:0;transform-style:preserve-3d;transform-origin:50% 0;
+  transform:translateZ(calc(var(--D) / -2)) rotateX(calc(var(--lift,0) * 16deg));transition:transform .3s ease}
+.sv.is-open .sv-lid{transform:translateZ(calc(var(--D) / -2)) rotateX(106deg);transition:transform 1.9s cubic-bezier(.35,.05,.2,1)}
+.sv-lid-in{top:-1px;height:var(--D);transform-origin:50% 0;transform:rotateX(90deg);display:grid;place-items:center;
+  background:radial-gradient(ellipse at 50% 60%,rgba(255,255,255,.5),transparent 60%),linear-gradient(160deg,#fbf3e4,#e9dcc2 45%,#fff8ea 60%,#e2d2b4);box-shadow:inset 0 0 0 7px #4a0b17,inset 0 0 22px 7px rgba(60,20,10,.4)}
+.sv-emb{display:grid;justify-items:center;gap:2px;scale:1 -1}
+.sv-emb b{font:400 clamp(2rem,10vw,2.7rem)/1 "Pinyon Script",cursive;padding:0 .2em;background-image:linear-gradient(110deg,#6e4a14 15%,#b8862e 40%,#e0b964 52%,#9c6e22 70%,#6e4a14 90%)!important;filter:drop-shadow(0 1px 0 rgba(255,250,235,.8))}
+.sv-emb b em{font-style:normal;font-size:.6em;margin:0 .1em}
+.sv-emb small{font:500 .5rem/1 "Jost",sans-serif;letter-spacing:.4em;padding-left:.4em;text-transform:uppercase;color:#a07c3a}
+.sv-lid-top{top:calc(var(--Hl) * -1);height:var(--D);transform-origin:50% 0;transform:rotateX(90deg);border-radius:4px 4px 0 0}
+.sv-lid-front{top:calc(var(--Hl) * -1);height:var(--Hl);transform:translateZ(var(--D));border-radius:4px 4px 0 0;box-shadow:inset 0 -2px 0 #c9a35e,inset 0 -3px 0 rgba(0,0,0,.35),inset 0 10px 12px -8px rgba(255,160,170,.25)}
+.sv-shadow{position:absolute;left:-8%;right:-8%;top:calc(var(--Hb) * .7);height:calc(var(--Hb) * .7);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.65),transparent);transform:translateZ(calc(var(--D) * -.1)) rotateX(90deg);filter:blur(6px)}
+.sv-sub{margin:0;font:italic 400 1.05rem/1.4 "Cormorant Garamond",Georgia,serif;color:rgba(243,220,180,.8);opacity:0;transition:opacity 1s 1.6s}
+.sv.is-open .sv-sub{opacity:1}
+.sv-box{animation:none}
+/* Le drap de velours (plein écran) : on le caresse, puis il glisse vers le haut */
+.sv-drape{position:fixed;inset:0;z-index:3;padding:0;border:0;background:#2a060c;cursor:grab;touch-action:none;transform-origin:50% 0;
+  transition:transform 1.5s cubic-bezier(.65,0,.3,1),border-radius 1.5s cubic-bezier(.65,0,.3,1),opacity .4s 1.3s}
+.sv-drape:active{cursor:grabbing}
+.sv-drape:focus-visible{outline:1.5px solid #e8cf9a;outline-offset:-8px}
+.sv-drape canvas{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none}
+.sv-drape::after{content:"";position:absolute;left:0;right:0;bottom:-40px;height:40px;background:linear-gradient(rgba(0,0,0,.55),transparent);pointer-events:none}
+.sv-lit{transition:filter .9s}
+.sv.is-unveil .sv-lit{filter:brightness(1.25) drop-shadow(0 0 18px rgba(255,200,140,.35))}
+.sv.is-gone .sv-drape{transform:translateY(-104%) skewY(-3deg);border-radius:0 0 50% 50% / 0 0 14% 14%;pointer-events:none;opacity:0}
+.sv-head{z-index:4}
+.sd-velours .sd-hint{position:relative;z-index:4}
+.sv.is-gone~.sd-hint{opacity:0}
+.sv .sv-box{opacity:0;transform:translateY(20px) scale(.94);transition:opacity 1.2s .5s,transform 1.6s .4s cubic-bezier(.2,.8,.2,1)}
+.sv.is-gone .sv-box{opacity:1;transform:none}
+.sv.is-follow .sv-plaque::after{animation:none;opacity:1;background-position:calc(130% - var(--gx,.5) * 220%) 0;transition:background-position .25s ease-out}
+/* Défilement : chaque section sort comme un tiroir d'une boîte à bijoux (du fond vers soi), poignée dorée */
+.sd-velours .sd-rv{opacity:1;translate:none}
+.sd-velours .sd-sec:not(.sd-photo){position:relative;border-radius:6px;transform-origin:50% 0;
+  transform:perspective(900px) translateZ(calc((1 - var(--v,1)) * -220px)) translateY(calc((1 - var(--v,1)) * -60px)) rotateX(calc((1 - var(--v,1)) * 14deg));
+  filter:brightness(calc(.3 + var(--v,1) * .7));
+  box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 5px rgba(42,8,15,.9),inset 0 0 0 6px rgba(216,184,120,.3),0 calc(var(--v,1) * 34px) calc(var(--v,1) * 44px) -22px rgba(0,0,0,.85)}
+.sd-velours .sd-sec:not(.sd-photo)::before{content:"";position:absolute;left:50%;top:-1px;width:58px;height:9px;margin-left:-29px;border-radius:0 0 6px 6px;
+  background:linear-gradient(#f6e2a8,#b8924e 55%,#7a5a22);box-shadow:0 2px 4px rgba(0,0,0,.6)}
+.sd-velours .sd-photo .sd-frame{transform:scale(calc(.7 + var(--v,1) * .3)) rotate(calc((1 - var(--v,1)) * -10deg));filter:brightness(calc(.4 + var(--v,1) * .6))}
+.sd-velours .sd-hint,.sd-velours .sd-cue{color:#e8cf9a}
+.sd-velours .sd-frame{border-radius:50%;box-shadow:0 0 0 2px #d8b878,0 0 0 8px rgba(42,8,15,.8),0 0 0 9px rgba(216,184,120,.45),0 24px 50px -10px rgba(0,0,0,.8);background:#2a080f}
+.sd-velours .sd-snd{background:rgba(42,8,15,.6);color:#f0d79e}
+
+/* =====================================================================================================================
+   Le coutumier : le présent noué (pagne des mariés dans --pagne)
+   ===================================================================================================================== */
+.sd-dot{--ink:#3E2210;--muted:#76563a;--gold:#b08a3e;--gold2:#94702c;--card:rgba(255,251,243,.86);--line:rgba(176,138,62,.42)}
+.sd-dot .sd-bg{background:#f6efe2}
+.sd-dot .sd-bg1{background-image:url(/img/dot-fond.webp)}
+.sd-dot .sd-bg2{inset:0;background:radial-gradient(ellipse 66% 50% at 50% 52%,rgba(255,252,245,.45),transparent 72%)}
+.sk{display:grid;justify-items:center;gap:8px;width:100%;text-align:center}
+.sk-head{display:grid;justify-items:center;gap:4px}
+.sk .sd-k{color:#94702c}
+.sk .sd-names{font-family:"Great Vibes",cursive;color:#3E2210;text-shadow:0 0 14px rgba(255,252,245,.9)}
+.sk-tray{--T:min(90vw,380px,calc(100svh - 270px));width:var(--T);aspect-ratio:1;display:grid;place-items:center;background:url(/img/dot-plateau.webp) center/contain no-repeat;filter:drop-shadow(0 22px 22px rgba(80,50,20,.3))}
+.sk-gift{position:relative;width:52%;aspect-ratio:1}
+.sk-satin{position:absolute;inset:0;display:grid;place-items:center;align-content:center;gap:4px;
+  background:radial-gradient(ellipse at 40% 30%,rgba(255,255,255,.8),transparent 60%),linear-gradient(150deg,#fbf4e6,#eadcc2 50%,#fff9ee 66%,#e4d4b6);box-shadow:inset 0 0 0 1px rgba(176,138,62,.35),0 6px 10px rgba(80,50,20,.25)}
+.sk-hearts{width:46%;height:auto;filter:drop-shadow(0 2px 2px rgba(90,58,16,.3));opacity:.2;transition:opacity 1s}
+.sk-date{margin:0;font:400 clamp(1.05rem,5vw,1.25rem)/1 "Italiana",serif;letter-spacing:.16em;padding-left:.16em;white-space:nowrap;opacity:0;transition:opacity 1s .3s;
+  background:linear-gradient(110deg,#6a4612 10%,#a3762a 35%,#d8ae5a 50%,#93681f 65%,#6a4612 90%) 0 0/260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.sk .sd-time{font-size:.66rem;margin:0;opacity:0;transition:opacity 1s .6s}
+.sk.is-gilt .sk-hearts,.sk.is-gilt .sk-date,.sk.is-gilt .sd-time{opacity:1}
+.sk.is-gilt .sk-date{animation:sd-shine 4s .5s linear infinite}
+.sk-f{position:absolute;inset:-1px;display:block;background:linear-gradient(rgba(255,255,255,.08),rgba(40,20,5,.14)),var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px);
+  transition:transform 1.1s cubic-bezier(.5,.05,.25,1) calc(var(--i) * .26s)}
+.sk-t{clip-path:polygon(0 0,100% 0,50% 53%);transform-origin:50% 0;background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(30,12,0,.18) 52%),var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px)}
+.sk-r{clip-path:polygon(100% 0,100% 100%,47% 50%);transform-origin:100% 50%;background:linear-gradient(270deg,rgba(30,12,0,.22),rgba(30,12,0,.5) 53%),var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px)}
+.sk-b{clip-path:polygon(0 100%,100% 100%,50% 47%);transform-origin:50% 100%;background:linear-gradient(0deg,rgba(255,255,255,.04),rgba(30,12,0,.3) 53%),var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px)}
+.sk-l{clip-path:polygon(0 0,0 100%,53% 50%);transform-origin:0 50%;background:linear-gradient(90deg,rgba(30,12,0,.2),rgba(30,12,0,.46) 52%),var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px)}
+.sk-gift{perspective:900px}
+.sk.is-open .sk-t{transform:rotateX(166deg)}
+.sk.is-open .sk-r{transform:rotateY(166deg)}
+.sk.is-open .sk-b{transform:rotateX(-166deg)}
+.sk.is-open .sk-l{transform:rotateY(-166deg)}
+.sk-cord{position:absolute;display:block;filter:drop-shadow(0 2px 2px rgba(60,35,10,.4));transition:translate .8s cubic-bezier(.5,0,.6,1),rotate .8s,opacity .6s .2s}
+.sk-h{left:-7%;right:-7%;top:50%;height:13%;translate:0 -50%;background:url(/img/dot-tresse.webp) center/auto 100% repeat-x}
+.sk-v{top:-7%;bottom:-7%;left:50%;width:13%;translate:-50% 0;background:url(/img/dot-tresse-v.webp) center/100% auto repeat-y}
+.sk.is-untie .sk-h{translate:-85% -10%;rotate:-14deg;opacity:0}
+.sk.is-untie .sk-v{translate:-30% 70%;rotate:9deg;opacity:0}
+.sk-knot{--pull:0;position:absolute;left:50%;top:50%;width:46%;filter:drop-shadow(0 4px 4px rgba(50,28,8,.5));aspect-ratio:1;translate:-50% calc(-50% + var(--pull) * 26px);z-index:3;cursor:grab;transition:translate .3s ease,opacity .5s,scale .5s}
+.sk-knot i{position:absolute;top:50%;width:52%;height:40%;border-radius:50%;background:radial-gradient(ellipse,transparent 34%,rgba(0,0,0,0) 35%),url(/img/dot-tresse.webp) center/auto 100%;-webkit-mask:radial-gradient(ellipse 50% 50%,transparent 38%,#000 41%);mask:radial-gradient(ellipse 50% 50%,transparent 38%,#000 41%);box-shadow:inset 0 0 0 2px rgba(110,70,25,.55)}
+.sk-knot i:first-child{left:-2%;translate:0 -50%;rotate:-28deg}
+.sk-knot i:nth-child(2){right:-2%;translate:0 -50%;rotate:28deg}
+.sk-knot b{position:absolute;left:50%;top:50%;width:26%;aspect-ratio:1;translate:-50% -50%;border-radius:50%;background:url(/img/dot-tresse-v.webp) center/100% auto;box-shadow:0 2px 4px rgba(60,35,10,.45),inset 0 0 0 2px rgba(120,80,30,.3)}
+.sk-knot:focus-visible{outline:2px solid #b08a3e;outline-offset:4px;border-radius:50%}
+.sk:not(.is-untie) .sk-knot{animation:sk-tug 2.6s ease-in-out infinite}
+@keyframes sk-tug{0%,70%,100%{scale:1}80%{scale:1.08}}
+.sk.is-untie .sk-knot{opacity:0;scale:.4;pointer-events:none}
+.sk-sub{margin:0;font:italic 400 1.05rem/1.4 "Cormorant Garamond",Georgia,serif;color:#76563a;opacity:0;transition:opacity 1s 2s}
+.sk.is-open .sk-sub{opacity:1}
+.sd-dot .sd-hint,.sd-dot .sd-cue{color:#5a3a1e;text-shadow:0 0 12px rgba(255,252,245,.95)}
+/* Lueur d'un feu du soir qui vacille sur le lin ; plus vive quand le présent s'ouvre */
+.sd-dot .sd-bg1{transition:filter 2.5s}
+.sd-dot:not(.sk-warm) .sd-bg1{filter:brightness(.82) sepia(.25) saturate(1.1)}
+.sk-fire{position:fixed;inset:0;z-index:0;pointer-events:none;mix-blend-mode:soft-light;opacity:.7;transition:opacity 2.5s;
+  background:radial-gradient(ellipse 80% 55% at 18% 105%,rgba(255,150,60,.95),transparent 70%),radial-gradient(ellipse 60% 40% at 90% 100%,rgba(255,120,40,.7),transparent 70%);animation:sk-flick 2.3s steps(1) infinite}
+.sd-dot.sk-warm .sk-fire{opacity:1}
+@keyframes sk-flick{0%{filter:brightness(1)}13%{filter:brightness(1.18)}27%{filter:brightness(.9)}41%{filter:brightness(1.1)}55%{filter:brightness(.95)}70%{filter:brightness(1.2)}84%{filter:brightness(1)}}
+.sk-head,.sk-tray,.sk-sub{position:relative;z-index:1}
+/* Cauris qui roulent hors du pagne et se posent sur le plateau */
+.sk-tray{position:relative}
+.sk-cauris{position:absolute;inset:0;z-index:4;pointer-events:none}
+.sk-cauris i{position:absolute;left:50%;top:50%;width:calc(var(--T) * .052);aspect-ratio:.7;border-radius:50%;translate:-50% -50%;opacity:0;
+  background:radial-gradient(ellipse at 34% 28%,#fffdf6,#f1e6cc 45%,#cdb68a 85%,#a88f62);box-shadow:0 2px 3px rgba(60,35,10,.45),inset 0 -2px 3px rgba(120,90,40,.35)}
+.sk-cauris i::after{content:"";position:absolute;left:50%;top:16%;bottom:16%;width:22%;translate:-50% 0;border-radius:50%;background:#7a6040;
+  -webkit-mask:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 2.5px),linear-gradient(90deg,transparent 35%,#000 35% 65%,transparent 65%);-webkit-mask-composite:source-over;mask:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 2.5px),linear-gradient(90deg,transparent 35%,#000 35% 65%,transparent 65%)}
+.sk.is-cauris .sk-cauris i{animation:sk-roll 1.1s var(--d) cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes sk-roll{0%{opacity:0;transform:translate(0,0) rotate(0) scale(.6)}20%{opacity:1}70%{transform:translate(calc(var(--x) * var(--T) * 1.06),calc(var(--y) * var(--T) * 1.06)) rotate(calc(var(--r) + 540deg)) scale(1)}100%{opacity:1;transform:translate(calc(var(--x) * var(--T)),calc(var(--y) * var(--T))) rotate(calc(var(--r) + 520deg)) scale(1)}}
+.sd.is-instant .sk-cauris i,.sd-still .sk-cauris i{animation:none;opacity:1;transform:translate(calc(var(--x) * var(--T)),calc(var(--y) * var(--T))) rotate(var(--r))}
+/* Défilement : chaque section se déroule comme un rouleau de pagne, du haut vers le bas */
+.sd-dot .sd-rv{opacity:1;translate:none}
+.sd-dot .sd-sec{position:relative;overflow:hidden;clip-path:inset(0 0 calc((1 - var(--v,1)) * 100%) 0)}
+.sd-dot .sd-sec::after{content:"";position:absolute;left:0;right:0;top:calc(var(--v,1) * 100% - 22px);height:22px;pointer-events:none;opacity:calc((1 - var(--v,1)) * 12);
+  background:linear-gradient(180deg,rgba(30,12,0,.55),rgba(255,255,255,.25) 35%,rgba(30,12,0,.1) 55%,rgba(30,12,0,.6)),var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px);
+  box-shadow:0 6px 10px rgba(40,20,5,.35);border-radius:11px}
+.sd-dot .sd-sec:not(.sd-photo)::before{content:"";position:absolute;left:0;right:0;top:0;height:10px;background:var(--pagne,url(/img/dot-pagne-demo.webp)) 0 0/var(--tile,120px)}
+.sd-dot .sd-sec h2{font-family:"Great Vibes",cursive;color:#5a3a1e}
+.sd-dot .sd-frame{border-radius:50%;border:8px solid #fbf6ea;box-shadow:0 0 0 1px #b08a3e,0 0 0 9px rgba(176,138,62,.25),0 22px 40px -16px rgba(80,50,20,.45);background:#efe4cf}
+.sd-dot .sd-count b{color:#94702c}
+.sd-dot .sd-btn.ghost{color:#3E2210}
+.sd-dot .sd-footer p{color:#3E2210;font-family:"Great Vibes",cursive}
+.sd-dot .sd-snd{background:rgba(255,251,243,.8);color:#3E2210}
+
+@media (prefers-reduced-motion:reduce){.sk-fire,.so-blk,.so-cone,.so-glow,.sk-knot,.sj-w,.sj-sun,.sc-mist i,.sd-jardin .sd-sec::after,.sa-day::before{animation:none!important}}
+/* Origami : chaque section arrive pliée en deux sur le côté et se déplie comme une carte, pli ombré ; une sur deux s'ouvre de l'autre côté. */
+.sd-origami .sd-rv{opacity:calc(.2 + var(--v,1) * .8);translate:none;transform-origin:0 50%;transform:perspective(1100px) rotateY(calc((1 - var(--v,1)) * 82deg))}
+.sd-origami .sd-rv:nth-child(even){transform-origin:100% 50%;transform:perspective(1100px) rotateY(calc((1 - var(--v,1)) * -82deg))}
+.sd-origami .sd-sec{position:relative}
+.sd-origami .sd-sec::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(70,48,22,.45),rgba(70,48,22,.05) 40%,rgba(255,255,255,.18) 50%,rgba(70,48,22,.05) 60%);opacity:calc(1 - var(--v,1))}

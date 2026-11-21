@@ -23,4 +23,10 @@ export const DEMO_PHOTOS: Record<TemplateId, string | null> = {
   // Save the date : même couple que l'invitation assortie.
   "std-nuit-doree": "/img/demo-couple-nuit-doree.webp",
   "std-domaine": "/img/demo-couple-boule-neige.webp",
+  "std-cygnes": "/img/demo-couple-cygnes.webp",
+  "std-jardin": "/img/demo-couple-jardin-nuit.webp",
+  "std-appel": "/img/demo-couple-appel.webp",
+  "std-origami": "/img/demo-couple-origami.webp",
+  "std-velours": "/img/demo-couple-velours.webp",
+  "std-dot": "/img/demo-couple-dot.webp",
 };

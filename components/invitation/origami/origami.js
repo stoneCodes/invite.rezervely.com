@@ -1,6 +1,15 @@
-// Modèle « Origami » : une enveloppe en papier washi plein écran, fermée par un sceau de cire gravé d'une grue ;
-// le sceau se brise, les quatre rabats se déplient dans une lumière qui grandit, puis l'invitation apparaît.
-// Chaque section est un pliage dessiné en code ; la date est dans une cocotte en papier ; la réponse part en avion.
+// Modèle « Origami », direction « Le papier sculpté » (choisie par Glad le 21 nov. 2026, planche docs/maquettes/origami-refonte.*).
+// Une seule feuille de papier de coton ivoire, pliée en relief géométrique (tessellation Miura) et éclairée en lumière rasante.
+// Toutes les matières sont des photos livrées par Glad le 21 nov. 2026 (les plis dessinés en code faisaient « dessin animé ») :
+// relief plié / à plat, médaillon doré, papier, bandeau plissé, accordéon fermé / ouvert (public/img/origami-*.webp).
+// Ouverture : on maintient le doigt, les plis se détendent autour du médaillon doré, puis s'aplatissent en vague jusqu'aux bords.
+// Intérieur : feuilles de coton à bandeau plissé, filets gaufrés, dorure ; la date est cachée dans un accordéon à étirer
+// (obligatoire avant la suite) ; la réponse se plie en carré et se scelle d'une pastille dorée.
+// Défilement (directions A + B choisies par Glad le 21 nov. 2026, maquette docs/maquettes/origami-defilement.html) :
+// tout est piloté par la position du défilement (avance et recule avec le doigt), pas joué une seule fois.
+// B : le haut reste fixé à l'écran (médaillon qui tourne et monte, prénoms qui se resserrent, caméra qui avance dans le papier),
+//     le compte à rebours se met au point, un fil d'or se dessine le long du programme ;
+// A : chaque feuille arrive pliée en trois (volets en 3D autour des plis) et se déplie, titres gaufrés lettre par lettre.
 // mountOrigami(racine, données, options) → { replay, destroy }. Même contrat que les autres modèles.
 /* eslint-disable */
 import { esc, dateParts } from "../engine";
@@ -10,57 +19,22 @@ import { mountMeal } from "../meal";
 import { createMusic, fxLevel } from "../music";
 import { coupleHtml, mountCouple } from "../dresscode/couple";
 
-const IMG = { washi: "/img/origami-washi.webp", table: "/img/origami-table.webp", cranes: "/img/origami-grues.webp" };
 const ICON = {
   sound: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4z"/></svg>',
   mute: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M4 9v6h4l5 4V5L8 9H4zm12.6 3 2.7-2.7-1.1-1.1-2.7 2.7-2.7-2.7-1.1 1.1 2.7 2.7-2.7 2.7 1.1 1.1 2.7-2.7 2.7 2.7 1.1-1.1z"/></svg>',
   pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>',
 };
-
-/* ---------- La grue : 8 facettes qui passent de leur place dans la grue à leur place dans la feuille dépliée ---------- */
-const C = [100, 100], TL = [30, 30], T = [100, 30], TR = [170, 30], R = [170, 100], BR = [170, 170], B = [100, 170], BL = [30, 170], L = [30, 100];
-const FACETS = [
-  { c: [[104, 110], [156, 26], [120, 104]], s: [C, T, TR], k: 0.74, d: 0 },      // aile arrière
-  { c: [[120, 122], [166, 70], [114, 112]], s: [C, TR, R], k: 0.86, d: 0.14 },   // queue
-  { c: [[100, 112], [132, 124], [100, 146]], s: [C, R, BR], k: 0.68, d: 0.3 },   // ventre, côté ombre
-  { c: [[86, 120], [42, 58], [78, 126]], s: [C, B, BL], k: 0.93, d: 0.2 },       // cou
-  { c: [[42, 58], [30, 74], [48, 66]], s: [C, BL, L], k: 0.78, d: 0.26 },        // tête
-  { c: [[100, 112], [100, 146], [68, 124]], s: [C, BR, B], k: 0.9, d: 0.32 },    // ventre, côté lumière
-  { c: [[88, 118], [100, 106], [112, 118]], s: [C, L, TL], k: 0.82, d: 0.38 },   // dos
-  { c: [[96, 112], [46, 30], [110, 100]], s: [C, TL, T], k: 1, d: 0.06 },        // aile avant
-];
-const ease = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-const pts = (p) => p.map((x) => x.map((n) => n.toFixed(1)).join(",")).join(" ");
-const crane = (fill, id = "") => `<svg viewBox="22 20 152 132" aria-hidden="true">${FACETS.map((f) => `<polygon points="${pts(f.c)}" fill="${fill}"/><polygon points="${pts(f.c)}" fill="#4A2F1E" opacity="${((1 - f.k) * 1.15).toFixed(2)}"/>`).join("")}</svg>`;
+const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
 
-// Sceau de cire dorée, bord irrégulier, grue gravée en creux (motif de la grue réduit dans le disque).
-const SEAL = (() => {
-  const n = 30, ptsW = [];
-  for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2, r = 54 + Math.sin(i * 2.7) * 2.6 + Math.cos(i * 5.3) * 1.8; ptsW.push(`${(60 + Math.cos(a) * r).toFixed(1)},${(60 + Math.sin(a) * r).toFixed(1)}`); }
-  // Grue de profil : aile dressée, corps, cou et tête à gauche, queue à droite
-  // [facette, opacité] : aile arrière, corps, aile avant, cou, tête, queue (facettes plus ou moins sombres)
-  const cr = [["62,60 92,30 74,63", .7], ["44,66 61,57 79,66 61,75", .79], ["58,61 70,22 68,64", .9], ["47,66 29,38 34,37 52,63", .86], ["29,38 20,45 34,41", .9], ["76,67 99,44 94,43 72,63", .83]];
-  return `<svg viewBox="0 0 120 120" aria-hidden="true"><defs>
-    <radialGradient id="SW" cx="38%" cy="32%" r="75%"><stop offset="0" stop-color="#F6DE9E"/><stop offset=".45" stop-color="#D3A652"/><stop offset=".85" stop-color="#9A6E2A"/><stop offset="1" stop-color="#7A531C"/></radialGradient>
-    <radialGradient id="SD" cx="62%" cy="66%" r="70%"><stop offset="0" stop-color="#E8C77D"/><stop offset=".6" stop-color="#C3954A"/><stop offset="1" stop-color="#9B7030"/></radialGradient></defs>
-    <polygon points="${ptsW.join(" ")}" fill="url(#SW)"/>
-    <circle cx="60" cy="60" r="39" fill="url(#SD)"/>
-    <circle cx="60" cy="60" r="39" fill="none" stroke="#7E5820" stroke-opacity=".55" stroke-width="1.6"/>
-    <circle cx="60" cy="60" r="41.5" fill="none" stroke="#FFF1C8" stroke-opacity=".55" stroke-width="1"/>
-    <circle cx="60" cy="60" r="33" fill="none" stroke="#7E5820" stroke-opacity=".35" stroke-width=".8" stroke-dasharray="1.2 2.4"/>
-    <g transform="translate(.8 1)" fill="#FFF0C4" opacity=".5">${cr.map(([c]) => `<polygon points="${c}"/>`).join("")}</g>
-    <g fill="#5E3E12">${cr.map(([c, o]) => `<polygon points="${c}" opacity="${o}"/>`).join("")}</g>
-    <path d="M24 46 A38 38 0 0 1 52 22" fill="none" stroke="#FFF6D8" stroke-opacity=".45" stroke-width="2.4" stroke-linecap="round"/></svg>`;
-})();
-
-// Tenues pliées (facettes recolorées par --gm / --gw)
-const shade = (pts, o) => `<polygon points="${pts}" fill="${o > 0 ? "#3A2516" : "#fff"}" opacity="${Math.abs(o)}"/>`;
-const PLANE = `<svg viewBox="0 0 120 70" aria-hidden="true"><polygon points="0,30 120,0 44,44" fill="#FBF5EA"/><polygon points="44,44 120,0 52,68" fill="#E9DDCB"/><polygon points="0,30 44,44 34,50" fill="#D9C9B2"/><path d="M44 44 120 0" stroke="#B9A487" stroke-width=".8"/></svg>`;
+/* ---------- Le relief : vraies photos (images-source/origami-photos.py) ----------
+   Le papier plié et le même papier à plat sont superposés ; le second apparaît en vague depuis le médaillon
+   (masque circulaire flou dont le rayon --r suit K, de 0 = plié à 1 = à plat). */
+const IMG = "/img/origami-";
 
 export function mountOrigami(root, INPUT, OPTS = {}) {
   const D = INPUT || {};
-  // Aperçu de l'éditeur (sans ouverture ni enveloppe) : tout est déjà déplié, sans mouvement.
+  // Aperçu de l'éditeur (sans ouverture) : tout est déjà déplié, sans mouvement.
   const REDUCE = matchMedia("(prefers-reduced-motion: reduce)").matches || (!!OPTS.skipIntro && !!OPTS.noGate);
   document.body.dataset.tpl = "origami";
   const T = inviteDict(D.lang), O = T.origami;
@@ -79,13 +53,6 @@ export function mountOrigami(root, INPUT, OPTS = {}) {
   const calUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(T.c.weddingOf(D.partner1, D.partner2))}&dates=${gfmt(start)}/${gfmt(end)}&location=${encodeURIComponent(venueQ)}`;
   const mapUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(venueQ)}`;
 
-  /* ---------- Pliages réutilisables ---------- */
-  // Carte pliée en deux : le rabat du bas est replié sur le haut et se rabat quand la carte arrive à l'écran.
-  const fold2 = (top, flap, cls = "") => `<div class="or-fold or-v2 ${cls}"><div class="or-pan">${top}</div><div class="or-flap"><div class="or-front">${flap}</div><div class="or-back"></div></div></div>`;
-  // Accordéon : chaque étape est pliée sous la précédente et se déplie à son tour.
-  const accordion = (items) => items.reduceRight((inner, html, i) => `<div class="or-p" style="--i:${i};--r:${i ? (i % 2 ? -176 : 176) : 0}deg"><div class="or-pc"><div class="or-front">${html}</div><div class="or-back"></div></div>${inner}</div>`, "");
-  const head = (k, t) => `<header class="or-head"><small>${k}</small><h2>${t}</h2></header>`;
-
   const v = D.verse && D.verse.text ? D.verse : null;
   const programme = (D.programme || []).filter((x) => x.title || x.t);
   const dc = D.dressCode || {};
@@ -93,43 +60,43 @@ export function mountOrigami(root, INPUT, OPTS = {}) {
   const showDress = dc.enabled !== false && colors.length > 0;
   const story = (D.story || []).filter((s) => s.text || s.y);
   const dayLine = when ? esc(`${when.full.split(" ")[0]} · ${when.full.split(" · ")[1] || ""}`) : "";
-  const monoHtml = `<span class="or-mono">${ini(D.partner1)}<i>&amp;</i>${ini(D.partner2)}</span>`;
-  const sheetText = `<small>${O.married}</small><h1><span>${p1}</span><i>&amp;</i><span>${p2}</span></h1>${D.intro ? `<p>${esc(D.intro)}</p>` : ""}`;
-  const MAP = `<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="160" fill="#F3EADB"/><path d="M-10 118 C60 96 100 136 170 116 S270 74 320 88 L320 170 L-10 170Z" fill="#DDE6CF"/><path d="M200 -5 C210 40 240 52 310 46 L310 -5Z" fill="#D5E1EA"/><path d="M-5 64 H310 M124 -5 V170 M40 -5 L96 170 M214 64 L262 170" stroke="#fff" stroke-width="7" fill="none"/><path d="M-5 64 H310 M124 -5 V170 M40 -5 L96 170 M214 64 L262 170" stroke="#E2D3BC" stroke-width="1" fill="none"/><path d="M-5 30 H124 M124 100 H310 M166 -5 V64" stroke="#fff" stroke-width="3" fill="none"/></svg>`;
+  const mono = `${ini(D.partner1)}<i>&amp;</i>${ini(D.partner2)}`;
+  const medal = (cls = "") => `<span class="or-medal ${cls}" aria-hidden="true"><span>${mono}</span></span>`;
+  // Feuille de coton : bandeau plissé en haut, titre gaufré, contenu.
+  const head = (k, t) => `<header class="or-head"><small>${k}</small><h2>${t}</h2><i></i></header>`;
+  const sheet = (k, t, body, cls = "") => `<section class="or-sec ${cls}"><div class="or-sheet is-fold"><div class="or-pan p1"><div class="or-pleat" aria-hidden="true"></div>${k ? head(k, t) : ""}</div><div class="or-pan p2">${body}</div><div class="or-pan p3" aria-hidden="true"><i></i></div></div></section>`;
+  const MAP = `<svg viewBox="0 0 300 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><rect width="300" height="160" fill="#F4EEE3"/><path d="M-10 118 C60 96 100 136 170 116 S270 74 320 88 L320 170 L-10 170Z" fill="#E6E2D2"/><path d="M200 -5 C210 40 240 52 310 46 L310 -5Z" fill="#E2E3DC"/><path d="M-5 64 H310 M124 -5 V170 M40 -5 L96 170 M214 64 L262 170" stroke="#FFFDF8" stroke-width="7" fill="none"/><path d="M-5 64 H310 M124 -5 V170 M40 -5 L96 170 M214 64 L262 170" stroke="#D8CBB4" stroke-width="1" fill="none"/><path d="M-5 30 H124 M124 100 H310 M166 -5 V64" stroke="#FFFDF8" stroke-width="3" fill="none"/></svg>`;
 
   const before = `
-    <section class="or-sec or-hero"><div class="or-sheet">${sheetText}</div><div class="or-cue" aria-hidden="true">${O.scroll}<i></i></div></section>
-    <section class="or-sec or-photo">
-      ${fold2(`<div class="or-pic">${photo ? `<img src="${esc(photo)}" alt="${O.photoOf(p1, p2)}">` : monoHtml}</div>`,
-        v ? `<div class="or-verse">${v.orig ? `<p class="or-orig" dir="auto">${esc(v.orig)}</p>` : ""}<p>${v.orig ? esc(v.text) : esc(T.c.quote(v.text))}</p>${v.ref ? `<small>${esc(v.ref)}</small>` : ""}</div>`
-          : `<div class="or-verse"><p class="or-script">${p1} &amp; ${p2}</p></div>`)}
-    </section>
-    <section class="or-sec or-envsec">
-      ${head(O.dateEyebrow, O.dateTitle)}
-      <div class="or-cot" role="button" tabindex="0" aria-label="${O.cotAria}">
-        <div class="or-cot-in" aria-hidden="true"></div>
-        <div class="or-env-in"><small>${O.saveDate}</small><b>${when ? esc(when.day) : ""}</b><span class="or-my">${when ? esc(`${when.month} ${when.year}`) : ""}</span><span class="or-wd">${dayLine}</span></div>
-        <span class="or-q tl"></span><span class="or-q tr"></span><span class="or-q bl"></span><span class="or-q br"></span>
-      </div>
-      <p class="or-env-hint">${O.envHint}</p>
-    </section>`;
+    <section class="or-sec or-hero"><div class="or-stage"><div class="or-herorelief" aria-hidden="true"></div>
+      <div class="or-herotxt">${medal("is-small")}<small>${O.married}</small><h1><span>${p1}</span><i>&amp;</i><span>${p2}</span></h1>${D.intro ? `<p>${esc(D.intro)}</p>` : ""}</div>
+      <div class="or-cue" aria-hidden="true">${O.scroll}<i></i></div></div></section>
+    ${sheet("", "", `<div class="or-photo"><div class="or-mat">${photo ? `<img src="${esc(photo)}" alt="${O.photoOf(p1, p2)}">` : `<span class="or-pmono">${mono}</span>`}</div>
+      ${v ? `<div class="or-verse">${v.orig ? `<p class="or-orig" dir="auto">${esc(v.orig)}</p>` : ""}<p>${v.orig ? esc(v.text) : esc(T.c.quote(v.text))}</p>${v.ref ? `<small>${esc(v.ref)}</small>` : ""}</div>` : ""}</div>`, "or-photosec")}
+    ${sheet(O.dateEyebrow, O.dateTitle, `
+      <div class="or-dwrap"><div class="or-acc8" role="button" tabindex="0" aria-label="${O.cotAria}" style="--w:0">
+        <div class="or-pl" aria-hidden="true"><img class="f" src="${IMG}accordeon-ferme.webp" alt="" draggable="false"><img class="o" src="${IMG}accordeon-ouvert.webp" alt="" draggable="false"></div>
+        <div class="or-dtext"><small>${O.saveDate}</small><b>${when ? esc(when.day) : ""}</b><span class="or-my">${when ? esc(`${when.month} ${when.year}`) : ""}</span><span class="or-wd">${dayLine}</span></div>
+        <span class="or-grip l" aria-hidden="true"></span><span class="or-grip r" aria-hidden="true"></span>
+      </div></div>
+      <p class="or-env-hint">${O.envHint}</p>`, "or-datesec")}`;
 
   const after = [
     `<section class="or-sec or-countsec"><div class="or-count" aria-label="${O.countdown}"><span><b data-c="0">0</b>${O.days}</span><span><b data-c="1">00</b>${O.hours}</span><span><b data-c="2">00</b>${O.min}</span><span><b data-c="3">00</b>${O.sec}</span></div></section>`,
-    programme.length ? `<section class="or-sec">${head(O.progEyebrow, O.progTitle)}<div class="or-fold or-acc">${accordion(programme.map((x, i) => `<div class="or-item"><span class="or-num">${i + 1}</span><div><time>${esc(x.t)}</time><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}</div></div>`))}</div></section>` : "",
-    showDress ? `<section class="or-sec">${head(O.dressEyebrow, dc.title ? esc(dc.title) : O.dressTitle)}
-      ${fold2(`<div class="or-dress">${coupleHtml(O.dressEyebrow)}</div>
-        <div class="or-sw" role="group" aria-label="${O.colors}">${colors.map((c, i) => { const m = c.men || c.hex, w = c.women || c.hex; return `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.name)}" style="background:${m === w ? m : `linear-gradient(135deg,${m} 50%,${w} 50%)`}"></button>`; }).join("")}</div>
-        <p class="or-cname">${esc(colors[0].name)}</p>`,
-        `<div class="or-dctext">${dc.note ? `<p>${esc(dc.note)}</p>` : ""}${dc.men?.text ? `<p><b>${esc(dc.men.label || O.men)}</b>${esc(dc.men.text)}</p>` : ""}${dc.women?.text ? `<p><b>${esc(dc.women.label || O.women)}</b>${esc(dc.women.text)}</p>` : ""}</div>`)}</section>` : "",
-    venueQ ? `<section class="or-sec">${head(O.venueEyebrow, esc(D.venue?.name))}
+    programme.length ? sheet(O.progEyebrow, O.progTitle, `<ol class="or-prog" style="--n:${programme.length}"><span class="or-thread" aria-hidden="true"></span>${programme.map((x, i) => `<li style="--i:${i}"><time>${esc(x.t)}</time><div><h3>${esc(x.title)}</h3>${x.note ? `<p>${esc(x.note)}</p>` : ""}</div></li>`).join("")}</ol>`) : "",
+    showDress ? sheet(O.dressEyebrow, dc.title ? esc(dc.title) : O.dressTitle, `
+      <div class="or-dress">${coupleHtml(O.dressEyebrow)}</div>
+      <div class="or-sw" role="group" aria-label="${O.colors}">${colors.map((c, i) => { const m = c.men || c.hex, w = c.women || c.hex; return `<button type="button" data-i="${i}" aria-pressed="${i === 0}" aria-label="${esc(c.name)}" style="--c:${m === w ? m : `linear-gradient(135deg,${m} 50%,${w} 50%)`}"></button>`; }).join("")}</div>
+      <p class="or-cname">${esc(colors[0].name)}</p>
+      <div class="or-dctext">${dc.note ? `<p>${esc(dc.note)}</p>` : ""}${dc.men?.text ? `<p><b>${esc(dc.men.label || O.men)}</b>${esc(dc.men.text)}</p>` : ""}${dc.women?.text ? `<p><b>${esc(dc.women.label || O.women)}</b>${esc(dc.women.text)}</p>` : ""}</div>`) : "",
+    venueQ ? sheet(O.venueEyebrow, esc(D.venue?.name), `
       <div class="or-fold or-h3"><div class="or-side l"><div class="or-mapc">${MAP}</div></div><div class="or-mid"><div class="or-mapc">${MAP}</div><span class="or-pin">${ICON.pin}</span></div><div class="or-side r"><div class="or-mapc">${MAP}</div></div></div>
       <p class="or-addr">${esc(D.venue?.address)}</p>
-      <div class="or-btns"><a class="or-btn" href="${mapUrl}" target="_blank" rel="noopener">${ICON.pin} ${O.route}</a><a class="or-btn ghost" href="${calUrl}" target="_blank" rel="noopener">${esc(T.c.addCal)}</a></div></section>` : "",
-    story.length ? `<section class="or-sec">${head(O.storyEyebrow, O.storyTitle)}<div class="or-notes">${story.map((s, i) => fold2(`<b class="or-year">${esc(s.y)}</b>`, `<p>${esc(s.text)}</p>`, `or-note${i % 2 ? " alt" : ""}`)).join("")}</div></section>` : "",
-    wishHtml(D) ? `<section class="or-sec or-wishsec">${head(inviteDict(D.lang).wish.eyebrow, inviteDict(D.lang).wish.title)}<div class="or-wish">${wishHtml(D)}</div></section>` : "",
-    `<section class="or-sec or-rsvpsec">${head(O.rsvpEyebrow, O.rsvpTitle)}
-      <div class="or-rsvp">${D.rsvpBy ? `<p class="or-by">${esc(D.rsvpBy)}</p>` : ""}
+      <div class="or-btns"><a class="or-btn" href="${mapUrl}" target="_blank" rel="noopener">${ICON.pin} ${O.route}</a><a class="or-btn ghost" href="${calUrl}" target="_blank" rel="noopener">${esc(T.c.addCal)}</a></div>`) : "",
+    story.length ? sheet(O.storyEyebrow, O.storyTitle, `<div class="or-notes">${story.map((s) => `<div class="or-note"><b class="or-year">${esc(s.y)}</b><p>${esc(s.text)}</p></div>`).join("")}</div>`) : "",
+    wishHtml(D) ? sheet(inviteDict(D.lang).wish.eyebrow, inviteDict(D.lang).wish.title, `<div class="or-wish">${wishHtml(D)}</div>`, "or-wishsec") : "",
+    `<section class="or-sec or-rsvpsec"><div class="or-sheet or-rsvp"><div class="or-pleat" aria-hidden="true"></div>${head(O.rsvpEyebrow, O.rsvpTitle)}
+        <div class="or-rsvpin">${D.rsvpBy ? `<p class="or-by">${esc(D.rsvpBy)}</p>` : ""}
         <form novalidate>
           <div class="or-choice" role="group" aria-label="${O.presence}"><button type="button" data-a="yes" aria-pressed="true">${O.yes}</button><button type="button" data-a="no" aria-pressed="false">${O.no}</button></div>
           <label>${O.yourName}<input name="name" autocomplete="name" placeholder="${esc(T.c.namePh)}" maxlength="120"></label>
@@ -137,32 +104,24 @@ export function mountOrigami(root, INPUT, OPTS = {}) {
           <label>${O.word}<textarea name="msg" rows="2" maxlength="1000"></textarea></label>
           <p class="or-err" hidden>${O.err}</p>
           <button class="or-btn or-send" type="submit">${O.send}</button>
-        </form>
+        </form></div>
+        <span class="or-stamp" aria-hidden="true">${medal()}</span>
       </div>
-      <div class="or-fin"><div class="or-fin-crane">${crane("#F7EFE2")}</div><p class="or-fin-names">${p1} <i>&amp;</i> ${p2}</p><p>${when ? esc(when.full) : ""}</p><button type="button" class="or-btn ghost or-again">${O.again}</button></div>
+      <div class="or-fin">${medal("is-fin")}<p class="or-fin-names">${p1} <i>&amp;</i> ${p2}</p><p>${when ? esc(when.full) : ""}</p><button type="button" class="or-btn ghost or-again">${O.again}</button></div>
     </section>`,
   ];
 
-  const sky = [["#F7EFE2", 8, 18, 0], ["#EFC3C6", 82, 30, -6], ["#E3C489", 14, 64, -11], ["#F7EFE2", 76, 78, -3], ["#EFC3C6", 46, 92, -14]];
   root.innerHTML = `
   <div class="or">
     <div class="or-bg" aria-hidden="true"></div>
-    <div class="or-sky" aria-hidden="true">${sky.map(([c, x, y, dl], i) => `<span style="left:${x}%;top:${y}%;--d:${dl}s;--s:${0.7 + (i % 3) * 0.2}">${crane(c)}</span>`).join("")}</div>
-
     <section class="or-intro" aria-label="${O.introAria(p1, p2)}">
-      <div class="or-envx" aria-hidden="true">
-        <div class="or-inside"></div>
-        <div class="or-glow"><i></i></div>
-        <div class="or-fl l"><i></i></div><div class="or-fl r"><i></i></div><div class="or-fl b"><i></i></div><div class="or-fl t"><i></i></div>
-      </div>
-      <button type="button" class="or-wax" aria-label="${O.unfold}">
-        <span class="or-wax-p a">${SEAL}</span><span class="or-wax-p b">${SEAL}</span><span class="or-wax-p c">${SEAL}</span>
-        <svg class="or-crack" viewBox="0 0 120 120" aria-hidden="true"><path d="M57.6 0 51.6 33.6 62.4 50.4 54 72 64.8 92.4 58.8 120"/><path d="M62.4 50.4 82.8 54 103.2 57.6 120 55.2"/></svg>
-      </button>
-      <div class="or-burst" aria-hidden="true"></div>
-      <p class="or-hint">${O.hint}</p>
+      <div class="or-ph is-plie" aria-hidden="true"></div><div class="or-ph is-plat" aria-hidden="true"></div><div class="or-front" aria-hidden="true"></div>
+      <div class="or-rake" aria-hidden="true"></div>
+      <button type="button" class="or-open" aria-label="${O.unfold}">${medal("is-big")}<svg class="or-ring" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" pathLength="1"/></svg></button>
+      <div class="or-introtxt"><small>${O.married}</small><p class="or-names">${p1} <i>&amp;</i> ${p2}</p></div>
+      <p class="or-hint"><span class="or-dot" aria-hidden="true"></span>${O.hint}</p>
+      <div class="or-flash" aria-hidden="true"></div>
     </section>
-
     <main class="or-main">
       ${before}
       <div class="or-after">${after.join("")}</div>
@@ -173,84 +132,144 @@ export function mountOrigami(root, INPUT, OPTS = {}) {
   const or = q(".or"), intro = q(".or-intro");
   if (REDUCE) or.classList.add("or-still");
 
-  /* ---------- Son : papier froissé et kalimba (seulement après un geste) ---------- */
-  let actx = null, master = null, soundOn = true, loopT = 0, looping = false;
-  const music = createMusic(OPTS.music); // musique choisie par les mariés (remplace la mélodie synthétisée)
+  /* ---------- Son : papier (bruit filtré) et carillon, seulement après un geste ---------- */
+  let actx = null, master = null, soundOn = true, looping = false;
+  const music = createMusic(OPTS.music);
   const audio = () => { music.unlock(); try { if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); master = actx.createGain(); master.gain.value = 0.12 * fxLevel(OPTS.music); master.connect(actx.destination); } actx.resume(); } catch (e) {} return actx; };
-  const tone = (f, t, dur, vol = 0.3) => { if (!actx || !soundOn) return; const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.05);
-    const o2 = actx.createOscillator(), g2 = actx.createGain(); o2.frequency.value = f * 4.2; g2.gain.setValueAtTime(vol * 0.12, t); g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.15); o2.connect(g2).connect(master); o2.start(t); o2.stop(t + 0.2); };
-  const paper = (len = 0.18, vol = 0.5) => { if (!actx || !soundOn) return; const t = actx.currentTime, n = actx.sampleRate * len, b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0);
-    for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / n, 2) * (Math.random() < 0.3 ? 1 : 0.35);
-    const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain(); s.buffer = b; f.type = "highpass"; f.frequency.value = 1800; g.gain.value = vol; s.connect(f).connect(g).connect(master); s.start(t); };
-  // Kalimba douce, gamme pentatonique
+  const tone = (f, t, dur, vol = 0.3) => { if (!actx || !soundOn) return; const o = actx.createOscillator(), g = actx.createGain(); o.type = "sine"; o.frequency.value = f; g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(vol, t + 0.005); g.gain.exponentialRampToValueAtTime(0.0001, t + dur); o.connect(g).connect(master); o.start(t); o.stop(t + dur + 0.05); };
+  // Papier : bruit coloré ; sweep > 0 fait glisser le filtre (feuille qui se déplie).
+  const paper = (len = 0.18, vol = 0.5, f0 = 1800, sweep = 0) => { if (!actx || !soundOn) return; const t = actx.currentTime, n = Math.floor(actx.sampleRate * len), b = actx.createBuffer(1, n, actx.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < n; i++) { const k = i / n; d[i] = (Math.random() * 2 - 1) * Math.sin(Math.PI * Math.min(1, k * 4)) * Math.pow(1 - k, 1.4) * (Math.random() < 0.25 ? 1 : 0.4); }
+    const s = actx.createBufferSource(), f = actx.createBiquadFilter(), g = actx.createGain(); s.buffer = b; f.type = "bandpass"; f.Q.value = 0.7; f.frequency.setValueAtTime(f0, t); if (sweep) f.frequency.exponentialRampToValueAtTime(f0 * sweep, t + len); g.gain.value = vol; s.connect(f).connect(g).connect(master); s.start(t); };
   const loop = () => { if (!soundOn || !alive) return; looping = true; music.play(); };
-  const chime = () => { if (!actx || !soundOn) return; const t = actx.currentTime; [1047, 1319, 1568, 2093].forEach((f, i) => tone(f, t + i * 0.08, 1.2, 0.16)); };
+  const chime = () => { if (!actx || !soundOn) return; const t = actx.currentTime; [784, 1175, 1568, 2349].forEach((f, i) => tone(f, t + i * 0.11, 1.6, 0.13)); };
   const sndBtn = q(".or-snd");
   sndBtn.addEventListener("click", () => { soundOn = !soundOn; sndBtn.innerHTML = soundOn ? ICON.sound : ICON.mute; sndBtn.setAttribute("aria-label", soundOn ? O.mute : O.unmute);
-    if (soundOn) { audio(); if (or.classList.contains("is-open")) loop(); } else { clearTimeout(loopT); music.pause(); looping = false; } });
+    if (soundOn) { audio(); if (or.classList.contains("is-open")) loop(); } else { music.pause(); looping = false; } });
 
-  /* ---------- Ouverture : le sceau se brise, les rabats s'ouvrent dans la lumière ---------- */
-  const wax = q(".or-wax");
-  const crack = () => { if (!actx || !soundOn) return; const t = actx.currentTime; paper(0.07, 0.9); tone(150, t, 0.25, 0.35); tone(2600, t + 0.02, 0.06, 0.12); };
-  let opening = false;
-  function unfold() {
-    if (opening) return; opening = true; audio();
-    intro.classList.add("is-cracking"); crack(); if (navigator.vibrate) navigator.vibrate([12, 40, 18]);
-    if (REDUCE) { intro.classList.add("is-broken", "is-t", "is-lr", "is-b", "is-burst"); return later(() => openMain(false), 400); }
-    const steps = [["is-broken", 380, () => paper(0.12, 0.5)], ["is-t", 760, () => paper(0.35, 0.55)], ["is-lr", 1300, () => paper(0.3, 0.45)],
-      ["is-b", 1800, () => paper(0.3, 0.45)], ["is-burst", 2350, chime]];
-    steps.forEach(([c, ms, fx]) => later(() => { intro.classList.add(c); fx(); }, ms));
-    later(() => openMain(false), 3150);
+  /* ---------- Ouverture : maintenir le doigt, le relief se déplie ---------- */
+  const openBtn = q(".or-open");
+  let P = 0, holding = false, opening = false, raf = 0, last = 0, crinkleAt = 0, K = 0;
+  const center = () => { const a = openBtn.getBoundingClientRect(), b = intro.getBoundingClientRect(); return [a.left + a.width / 2 - b.left, a.top + a.height / 2 - b.top]; };
+  // La vague : rayon du papier à plat, depuis le centre du médaillon jusqu'au coin le plus éloigné.
+  const paint = () => { const [cx, cy] = center(), W = intro.clientWidth, H = intro.clientHeight;
+    const maxD = Math.hypot(Math.max(cx, W - cx), Math.max(cy, H - cy)) * 1.5;
+    intro.style.setProperty("--cx", `${cx.toFixed(0)}px`); intro.style.setProperty("--cy", `${cy.toFixed(0)}px`);
+    intro.style.setProperty("--r", `${(K * maxD).toFixed(1)}px`); intro.style.setProperty("--k", K.toFixed(3)); };
+  const resize = () => { paint(); onScroll(); }; // appelée seulement après le montage
+  const HOLD = 1300;
+  function tick(now) {
+    if (!alive || opening) return;
+    const dt = Math.min(64, now - (last || now)); last = now;
+    P = holding ? Math.min(1, P + dt / HOLD) : Math.max(0, P - dt / 450);
+    K = P * 0.08; intro.style.setProperty("--p", P.toFixed(3)); paint();
+    if (holding && now > crinkleAt) { paper(0.09, 0.16 + P * 0.2, 2200 + P * 1600); crinkleAt = now + 150 + Math.random() * 120; }
+    if (P >= 1) return unfold();
+    raf = holding || P > 0 ? requestAnimationFrame(tick) : 0;
   }
-  wax.addEventListener("click", unfold);
+  const press = (e) => { if (opening || e.target.closest(".or-snd")) return; if (e.button > 0) return; audio(); holding = true; intro.classList.add("is-holding"); if (navigator.vibrate) navigator.vibrate(8); last = 0; if (!raf) raf = requestAnimationFrame(tick); };
+  const release = () => { if (!holding) return; holding = false; intro.classList.remove("is-holding"); if (!raf && !opening) raf = requestAnimationFrame(tick); };
+  intro.addEventListener("pointerdown", press);
+  addEventListener("pointerup", release); addEventListener("pointercancel", release);
+  intro.addEventListener("contextmenu", (e) => e.preventDefault());
+  // Clavier et lecteurs d'écran (clic sans pointeur) : on déplie directement.
+  openBtn.addEventListener("click", (e) => { if (e.detail === 0) { audio(); unfold(); } });
+
+  function unfold() {
+    if (opening) return; opening = true; holding = false; cancelAnimationFrame(raf); raf = 0;
+    intro.classList.remove("is-holding"); intro.classList.add("is-unfolding"); intro.style.setProperty("--p", "1");
+    if (navigator.vibrate) navigator.vibrate([10, 30, 14]);
+    paper(1.5, 0.55, 700, 4); later(() => paper(0.9, 0.3, 2400, 0.6), 500);
+    if (REDUCE) { K = 1; paint(); intro.classList.add("is-flat"); return later(() => openMain(false), 300); }
+    const K0 = K, t0 = performance.now(), dur = 1900;
+    const step = (now) => { if (!alive) return; const k = Math.min(1, (now - t0) / dur); K = K0 + (1 - K0) * easeIO(k); paint(); if (k < 1) requestAnimationFrame(step); };
+    requestAnimationFrame(step);
+    later(() => intro.classList.add("is-lift"), 700);
+    later(() => { intro.classList.add("is-flat"); chime(); }, dur - 150);
+    later(() => openMain(false), dur + 650);
+  }
   function showIntro() {
-    opening = false; or.classList.remove("is-open"); intro.hidden = false; intro.classList.remove("is-cracking", "is-broken", "is-t", "is-lr", "is-b", "is-burst", "is-out");
+    opening = false; holding = false; P = 0; K = 0; cancelAnimationFrame(raf); raf = 0;
+    or.classList.remove("is-open"); intro.hidden = false; intro.classList.remove("is-holding", "is-unfolding", "is-lift", "is-flat", "is-out"); intro.style.setProperty("--p", "0");
     document.body.classList.add("or-locked"); scrollTo(0, 0);
-    clearTimeout(loopT); music.pause(); looping = false;
+    music.pause(); looping = false;
+    requestAnimationFrame(() => { resize(); });
   }
   function openMain(instant) {
     intro.classList.add("is-out"); or.classList.add("is-open"); document.body.classList.remove("or-locked"); scrollTo(0, 0);
-    later(() => { intro.hidden = true; }, instant ? 0 : 900);
-    if (!instant && !looping) later(loop, 700);
-    observeFolds();
+    later(() => { intro.hidden = true; }, instant ? 0 : 1000);
+    if (!instant && !looping) later(loop, 500);
+    requestAnimationFrame(resize);
+    requestAnimationFrame(scrub);
+    observe();
   }
 
-  /* ---------- Les pliages se déplient en arrivant à l'écran ---------- */
+  /* ---------- Titres gaufrés : une lettre = un span (--i / --n), révélés par --q de la feuille ---------- */
+  qa(".or-sheet.is-fold .or-head h2").forEach((h) => { const txt = h.textContent; let n = 0;
+    h.setAttribute("aria-label", txt);
+    h.innerHTML = txt.split(" ").map((w) => `<span class="w" aria-hidden="true">${[...w].map((c) => `<span class="l" style="--i:${n++}">${esc(c)}</span>`).join("")}</span>`).join(" ");
+    h.style.setProperty("--n", Math.max(1, n)); });
+
+  /* ---------- Défilement : tout suit la position (A + B) ---------- */
+  const hero = q(".or-hero"), prog = q(".or-prog"), countEl = q(".or-count");
+  const pos = (el, a, b) => { const y = el.getBoundingClientRect().top / innerHeight; return clamp((a - y) / (a - b), 0, 1); };
+  let sraf = 0;
+  function scrub() {
+    sraf = 0; if (!alive || REDUCE || !or.classList.contains("is-open")) return;
+    const vh = innerHeight;
+    // B : scène du haut fixée, h de 0 à 1 pendant qu'elle reste à l'écran.
+    const hr = hero.getBoundingClientRect(); hero.style.setProperty("--h", clamp(-hr.top / Math.max(1, hr.height - vh), 0, 1).toFixed(3));
+    // A : chaque feuille arrive (p), puis ses volets se déplient (a) ; q sert aux lettres du titre.
+    qa(".or-sheet").forEach((sh) => { const r = sh.getBoundingClientRect(); if (r.bottom < -vh || r.top > vh * 1.6) return;
+      const p = clamp((1.08 - r.top / vh) / 0.73, 0, 1), e = 1 - Math.pow(1 - p, 3);
+      sh.style.setProperty("--p", clamp(p * 2.2, 0, 1).toFixed(3));
+      if (sh.classList.contains("is-fold")) { sh.style.setProperty("--a", ((1 - e) * 112).toFixed(1)); sh.style.setProperty("--q", p.toFixed(3)); } });
+    // B : le compte à rebours arrive de très près, flou, et se met au point.
+    if (countEl) countEl.style.setProperty("--q", pos(countEl, 1.0, 0.5).toFixed(3));
+    // B : le fil d'or descend le long du programme, chaque étape sort du papier quand il l'atteint.
+    if (prog) { const r = prog.getBoundingClientRect(); prog.style.setProperty("--t", clamp((vh * 0.82 - r.top) / (r.height + vh * 0.12), 0, 1).toFixed(3)); }
+  }
+  const onScroll = () => { if (!sraf) sraf = requestAnimationFrame(scrub); };
+  addEventListener("scroll", onScroll, { passive: true });
+
+  /* ---------- Les feuilles se déplient en arrivant à l'écran ---------- */
   let io = null;
-  function observeFolds() {
-    const els = qa(".or-fold, .or-head, .or-sheet");
+  function observe() {
+    const els = qa(".or-sheet, .or-fold, .or-count, .or-herotxt");
     if (REDUCE || !("IntersectionObserver" in window)) { els.forEach((el) => el.classList.add("is-in")); return; }
-    if (!io) io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); if (e.target.classList.contains("or-fold")) later(() => paper(0.2, 0.35), 120); } }), { rootMargin: "0px 0px -18% 0px", threshold: 0.2 });
+    if (!io) io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add("is-in"); io.unobserve(e.target); if (e.target.classList.contains("or-fold") || e.target.classList.contains("or-sheet")) later(() => paper(0.35, 0.18, 1400, 1.8), 120); } }), { rootMargin: "0px 0px -14% 0px", threshold: 0.12 });
     els.forEach((el) => !el.classList.contains("is-in") && io.observe(el));
   }
 
-  /* ---------- Dress code ---------- */
+  /* ---------- Dress code : échantillons de papier teinté ---------- */
   const dressEl = q(".or-dress");
   const couple = dressEl ? mountCouple(dressEl.querySelector(".dcc"), dc.couple) : null;
-  const setColor = (i) => { const c = colors[i]; if (!c || !dressEl) return; dressEl.style.setProperty("--gm", c.men || c.hex); dressEl.style.setProperty("--gw", c.women || c.hex); couple.set(c.men || c.hex, c.women || c.hex);
-    q(".or-cname").textContent = c.name; qa(".or-sw button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i)));
-  };
-  if (dressEl) { setColor(0); q(".or-sw").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { setColor(+b.dataset.i); paper(0.12, 0.3); } }); }
+  const setColor = (i) => { const c = colors[i]; if (!c || !dressEl) return; couple.set(c.men || c.hex, c.women || c.hex);
+    q(".or-cname").textContent = c.name; qa(".or-sw button").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.i === i))); };
+  if (dressEl) { setColor(0); q(".or-sw").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { setColor(+b.dataset.i); paper(0.14, 0.3, 2600); } }); }
 
-  /* ---------- La cocotte en papier : trois touches pour l'ouvrir et voir la date (obligatoire avant la suite) ---------- */
-  let gated = !OPTS.noGate, taps = 0;
-  const cot = q(".or-cot");
+  /* ---------- La date : accordéon à étirer (obligatoire avant la suite) ---------- */
+  let gated = !OPTS.noGate;
+  const acc = q(".or-acc8"), hint = q(".or-env-hint");
   const setGate = (on) => { gated = on; or.classList.toggle("is-gated", on); };
+  const setW = (w) => acc.style.setProperty("--w", w.toFixed(3));
   setGate(gated);
-  if (!gated) { cot.classList.add("is-open", "is-done"); q(".or-env-hint").textContent = O.envDone; }
-  const tapCot = () => {
-    if (!gated || cot.classList.contains("is-open")) return;
-    audio(); taps++; cot.classList.add("is-started"); if (navigator.vibrate) navigator.vibrate(12);
-    if (taps === 1) { paper(0.16, 0.5); cot.classList.add("is-h"); }
-    else if (taps === 2) { paper(0.16, 0.5); cot.classList.remove("is-h"); later(() => cot.classList.add("is-v"), REDUCE ? 0 : 220); }
-    else {
-      paper(0.3, 0.55); cot.classList.remove("is-h", "is-v"); cot.classList.add("is-open"); later(() => cot.classList.add("is-done"), REDUCE ? 0 : 900);
-      setGate(false); chime(); countUp(); observeFolds(); q(".or-env-hint").textContent = O.envDone;
-      later(() => scrollBy({ top: innerHeight * 0.6, behavior: REDUCE ? "auto" : "smooth" }), 1600);
-    }
+  if (!gated) { setW(1); acc.classList.add("is-open"); hint.textContent = O.envDone; }
+  let W0 = 0, x0 = null, moved = false, wNow = 0, animA = 0;
+  const animateTo = (target, done) => { cancelAnimationFrame(animA); const a = wNow, t0 = performance.now(), dur = REDUCE ? 1 : 520 + Math.abs(target - a) * 500;
+    const st = (now) => { const k = Math.min(1, (now - t0) / dur); wNow = a + (target - a) * easeIO(k); setW(wNow); if (k < 1) animA = requestAnimationFrame(st); else done && done(); }; animA = requestAnimationFrame(st); };
+  const openDate = () => {
+    if (!gated || acc.classList.contains("is-open")) return;
+    acc.classList.add("is-open"); audio(); paper(0.8, 0.45, 900, 3);
+    animateTo(1, () => { acc.classList.add("is-done"); chime(); setGate(false); countUp(); observe(); onScroll(); hint.textContent = O.envDone;
+      later(() => scrollBy({ top: innerHeight * 0.55, behavior: REDUCE ? "auto" : "smooth" }), 1400); });
   };
-  cot.addEventListener("click", tapCot);
-  cot.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); tapCot(); } });
+  acc.addEventListener("pointerdown", (e) => { if (!gated || acc.classList.contains("is-open")) return; audio(); x0 = e.clientX; W0 = wNow; moved = false; acc.setPointerCapture?.(e.pointerId); cancelAnimationFrame(animA); });
+  acc.addEventListener("pointermove", (e) => { if (x0 === null) return; const dx = Math.abs(e.clientX - x0); if (dx > 6) moved = true;
+    wNow = clamp(W0 + dx / (acc.clientWidth * 0.42), 0, 1); setW(wNow); if (wNow >= 0.98) { x0 = null; openDate(); } });
+  const accUp = () => { if (x0 === null) return; x0 = null; if (!moved || wNow > 0.5) openDate(); else animateTo(0); };
+  acc.addEventListener("pointerup", accUp); acc.addEventListener("pointercancel", accUp);
+  acc.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); openDate(); } });
 
   /* ---------- Compte à rebours ---------- */
   const remaining = () => { let s = Math.max(0, Math.floor((start - Date.now()) / 1000)); const dd = Math.floor(s / 86400); s %= 86400; const hh = Math.floor(s / 3600); s %= 3600; return [dd, hh, Math.floor(s / 60), s % 60]; };
@@ -259,13 +278,12 @@ export function mountOrigami(root, INPUT, OPTS = {}) {
   function countUp() { if (REDUCE) return setCount(remaining()); counting = true; const tg = remaining(), t0 = performance.now(); const st = (now) => { const k = Math.min(1, (now - t0) / 1600), e = 1 - Math.pow(1 - k, 3); setCount(tg.map((x) => Math.round(x * e))); if (k < 1 && alive) requestAnimationFrame(st); else counting = false; }; requestAnimationFrame(st); }
   setCount(remaining()); countI = setInterval(() => { if (!counting) setCount(remaining()); }, 1000);
 
-  /* ---------- Réponse : la carte se plie en avion et s'envole ---------- */
-  const card = q(".or-rsvp"), form = card.querySelector("form"); let attending = true, guests = 1;
+  /* ---------- Réponse : la feuille se plie en carré et se scelle ---------- */
+  const card = q(".or-rsvp"), inner = q(".or-rsvpin"), form = card.querySelector("form"); let attending = true, guests = 1;
   form.addEventListener("click", (e) => {
     const a = e.target.closest("[data-a]"); if (a) { attending = a.dataset.a === "yes"; form.querySelectorAll("[data-a]").forEach((b) => b.setAttribute("aria-pressed", String(b === a))); q(".or-guests").hidden = !attending; return; }
     const g = e.target.closest("[data-g]"); if (g) { guests = Math.min(20, Math.max(1, guests + +g.dataset.g)); form.querySelector("output").textContent = guests; }
   });
-  // Choix du repas (meal.js) : sous le nombre de personnes, visible seulement si « présent ».
   const mealEl = document.createElement("div"); q(".or-guests").after(mealEl);
   const MEAL = mountMeal(mealEl, INPUT), mealSync = () => MEAL.update(guests, attending);
   form.addEventListener("click", mealSync); mealSync();
@@ -276,27 +294,34 @@ export function mountOrigami(root, INPUT, OPTS = {}) {
     const msg = form.querySelector("textarea:not(.ml-remarks)").value.trim(), btn = form.querySelector(".or-send"), err = form.querySelector(".or-err");
     err.hidden = true;
     if (OPTS.onRsvp) { btn.disabled = true; btn.textContent = T.c.sending; try { await OPTS.onRsvp({ name, attending, guests: attending ? guests : 0, message: msg, choices: meal.choices, remarks: meal.remarks }); } catch (x) { btn.disabled = false; btn.textContent = O.send; err.hidden = false; return; } }
-    audio(); paper(0.3, 0.6);
-    const r = card.getBoundingClientRect();
-    card.classList.add("is-folding");
-    const fly = () => {
-      const plane = document.createElement("div"); plane.className = "or-plane"; plane.innerHTML = PLANE;
-      plane.style.left = r.left + r.width / 2 - 60 + "px"; plane.style.top = clamp(r.top + r.height / 2, 80, innerHeight - 80) - 35 + "px";
-      or.appendChild(plane); paper(0.5, 0.3); later(() => plane.remove(), 2400);
+    audio(); paper(0.4, 0.4, 1200, 2);
+    // 1. le texte s'efface et la feuille se resserre en carré ; 2. elle se plie ; 3. le sceau se pose ; 4. elle se rouvre sur le merci.
+    const sq = REDUCE ? 0 : 1;
+    card.style.height = `${card.offsetHeight}px`; void card.offsetHeight; card.classList.add("is-closing");
+    later(() => { card.style.height = `${Math.round(card.offsetWidth * 0.86)}px`; }, 320 * sq);
+    later(() => card.scrollIntoView({ block: "center", behavior: REDUCE ? "auto" : "smooth" }), 1000 * sq);
+    later(() => { card.classList.add("is-folding"); paper(0.35, 0.45, 1600, 2); }, 1500 * sq);
+    later(() => { card.classList.add("is-sealed"); tone(196, actx ? actx.currentTime : 0, 0.4, 0.3); chime(); if (navigator.vibrate) navigator.vibrate(14); }, 2500 * sq);
+    later(() => {
+      card.classList.remove("is-closing"); card.style.height = "";
       const first = esc(name.split(" ")[0]);
-      card.innerHTML = `<div class="or-thanks"><small>${T.c.thanks(first)}</small><h3>${attending ? O.flewYes : O.flewNo}</h3><p>${attending ? O.seeYou(guests) : O.missYou}</p>${OPTS.onRsvp ? "" : `<p class="or-by">${esc(T.c.previewOnly)}.</p>`}<a class="or-btn" href="${calUrl}" target="_blank" rel="noopener">${esc(T.c.addCal)}</a></div>`;
-      card.classList.remove("is-folding"); card.classList.add("is-sent"); later(chime, 1200);
-    };
-    later(fly, REDUCE ? 0 : 650);
+      inner.innerHTML = `<div class="or-thanks"><small>${T.c.thanks(first)}</small><h3>${attending ? O.flewYes : O.flewNo}</h3><p>${attending ? O.seeYou(guests) : O.missYou}</p>${OPTS.onRsvp ? "" : `<p class="or-by">${esc(T.c.previewOnly)}.</p>`}<a class="or-btn" href="${calUrl}" target="_blank" rel="noopener">${esc(T.c.addCal)}</a></div>`;
+      card.classList.remove("is-folding", "is-sealed"); card.classList.add("is-sent");
+    }, 3900 * sq);
   });
   q(".or-again").addEventListener("click", () => showIntro());
 
   /* ---------- Démarrage ---------- */
+  let rt = 0; const onResize = () => { clearTimeout(rt); rt = setTimeout(() => alive && resize(), 120); };
+  addEventListener("resize", onResize);
   if (OPTS.skipIntro) { intro.hidden = true; or.classList.add("is-open"); later(() => openMain(true), 0); }
   else showIntro();
+  document.fonts?.ready?.then(() => alive && resize());
 
   return {
     replay() { showIntro(); },
-    destroy() { alive = false; couple?.destroy(); timers.forEach(clearTimeout); clearInterval(countI); io && io.disconnect(); document.body.classList.remove("or-locked"); music.destroy(); try { actx && actx.close(); } catch (e) {} root.innerHTML = ""; },
+    destroy() { alive = false; couple?.destroy(); timers.forEach(clearTimeout); clearInterval(countI); cancelAnimationFrame(raf); cancelAnimationFrame(animA); io && io.disconnect();
+      removeEventListener("pointerup", release); removeEventListener("pointercancel", release); removeEventListener("resize", onResize); removeEventListener("scroll", onScroll); cancelAnimationFrame(sraf);
+      document.body.classList.remove("or-locked"); music.destroy(); try { actx && actx.close(); } catch (e) {} root.innerHTML = ""; },
   };
 }

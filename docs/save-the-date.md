@@ -49,9 +49,27 @@ Décidé avec Glad le 16 nov. 2026.
 - Dans l'espace : bouton « Créer l'invitation assortie », qui ouvre l'éditeur sur `pairOf(template)` avec les infos déjà saisies.
 - Prix du pack dans l'admin et Stripe.
 - ✅ Images livrées par Glad le 16 nov. 2026 et intégrées (originaux `images-source/save-the-date/`, préparation `images-source/save-the-date-images.py` : détourage du fond vert, tête du clou découpée pour passer devant le ruban). Le clou est retrouvé à l'écran par `NAIL` dans `std.js` (mur en « cover » sur téléphone, pleine hauteur au centre sur écran large).
-- Si Glad valide : d'autres collections (cygnes, jardin, origami, velours…).
+- ✅ Les six autres collections mariage, faites le 21 nov. 2026 (voir ci-dessous). Restent la validation visuelle de Glad, la migration `020` et, pour l'origami et le velours, de vraies photos.
 
-## Prompts d'images (pour Glad, ChatGPT)
+## Les six autres collections (21 nov. 2026)
+
+Choisies par Glad sur la planche `docs/maquettes/save-the-date-mariages.*`. Un module d'ouverture par collection dans `components/invitation/std/<collection>.js` (contrat en tête de `cygnes.js`), styles dans `collections.css`. La suite (photo, compte à rebours, lieu, « L'invitation arrive bientôt ») est commune et prend les couleurs de la collection.
+
+- `std-cygnes`, « Le reflet du lac » : la date n'existe qu'en reflet renversé dans l'eau, qui ondule. On touche l'eau : des ronds s'élargissent, l'eau se calme, puis la date se redresse et monte dans le ciel de l'arche ; pétales.
+- `std-jardin`, « Le papillon posé » : un papillon blanc est posé sur la date d'une carte ivoire gaufrée. On approche le doigt : il s'envole, et la poussière de ses ailes dessine la date en or.
+- `std-appel`, « L'agenda gravé » : les mois d'un agenda en papier tournent seuls jusqu'au bon mois. On touche le jour : un cercle d'or l'entoure à la main, puis « Save the date » s'écrit.
+- `std-origami`, « Le sceau de lumière » (21 nov. 2026, proposition C de `docs/maquettes/std-origami-ouverture.html`, remplace le tato à pétales jugé trop simple) : dans la pénombre, un rai de lumière tombe sur le bloc de papier plié en Miura (vraies photos `origami-std-bloc-ferme/ouvert.webp`), scellé d'un médaillon doré aux initiales. Suspense : « Un secret scellé d'or… », la lumière vacille. Chaque toucher ouvre une fissure de lumière dans le sceau (trois touchers, trois points). Au troisième : éclats du médaillon, éclair, rayons, poussière d'or ; le bloc s'illumine et se déplie, la pièce s'éclaire en papier ivoire et la feuille se pose de face, date en dorure traversée d'un reflet.
+- `std-velours`, « L'écrin » : un écrin de velours bordeaux brodé des initiales. On soulève le couvercle : il pivote sur sa charnière et révèle une plaque d'or gravée, sur coussin de satin.
+- `std-dot`, « Le présent noué » : un présent plié dans le pagne des mariés, noué d'une tresse, sur un plateau de raphia. On tire le nœud : la tresse tombe, les pans s'ouvrent sur les cœurs dorés et la date.
+
+Branchement : `STD_VARIANTS` dans `std.js` (id → variante), `lib/types.ts` (TEMPLATES, `pair`), dictionnaires du site et de l'invitation (`save.hint*`), photos de démo, thèmes PDF (ceux de l'invitation assortie), admin, `lib/sample.ts`. Migration **`020_save_the_date_collections.sql` à appliquer avant de déployer**.
+
+Écrans de galerie : `public/img/phone-std-<collection>.webp`, captures du vrai rendu, textes masqués, par `images-source/save-the-date-collections-galerie.mjs` (avec `npm run dev` lancé).
+
+### Ce qui reste dessiné en code
+
+L'écrin de velours (boîte en CSS 3D) est propre mais se voit « dessiné » (le tato d'origami a été remplacé par le sceau de lumière, en vraies photos). Avec de vraies photos, ils seraient du niveau des autres. Prompts plus bas (7 à 10).
+
 
 Règles communes :
 
@@ -91,3 +109,19 @@ Après livraison :
 - découpe des fonds verts en Python, comme pour `livre-decoupes.py` ;
 - conversion en WebP dans `public/img` ;
 - remplacement des formes dessinées en CSS (`.sd-face`, `.sd-ring`, `.sd-nail`).
+
+### Éclat de velours, l'écrin
+
+7. **Écrin fermé** → `std-velours-ecrin-ferme.webp`, fond vert uni pour la découpe
+   > Product photograph, three-quarter front view from slightly above, of a closed rectangular luxury jewellery case covered in deep burgundy velvet, soft rounded edges, a thin polished gold clasp on the front, the lid perfectly blank. Plain flat chroma green background (#00B140), soft warm studio light, gentle natural shadow. No text, no letters, no logo, no people.
+
+8. **Écrin ouvert** → `std-velours-ecrin-ouvert.webp`, même cadrage, même fond vert
+   > Same velvet case, same framing and light, now open: the lid raised at about 100 degrees, its inside lined with ivory satin; inside the box, an ivory satin cushion holding a blank rectangular brushed-gold plate, perfectly smooth and empty. No text, no letters, no engraving, no people.
+
+### Origami, le tato (abandonné le 21 nov. 2026, remplacé par le sceau de lumière)
+
+9. **Tato fermé** → `std-origami-tato-ferme.webp`, vue de dessus, fond vert uni
+   > Flat lay photograph, seen exactly from above, of a square Japanese tato fold made of ivory and pale pink washi paper with visible fibres, four petals folded in a pinwheel around a small empty square in the center. Plain flat chroma green background (#00B140), soft daylight, gentle shadow. No text, no letters, no people.
+
+10. **Tato ouvert** → `std-origami-tato-ouvert.webp`, même cadrage
+   > The same washi paper tato, unfolded flat: four petals opened out like a flower around a blank square of black paper in the center. Same light, same green background. No text, no letters, no people.

@@ -409,10 +409,10 @@ export default function Editor({ prices = null, order }: { prices?: Prices | nul
 
           {isDot(template) && (
             <Sec title={e_.dotSec}>
-              <label>{e_.families}<input id="families" maxLength={120} placeholder={e_.familiesPh} value={dt.families} onChange={(e) => setDt({ families: e.target.value })} /></label>
-              <p className="ed-help">{e_.familiesHelp}</p>
+              {!std && <><label>{e_.families}<input id="families" maxLength={120} placeholder={e_.familiesPh} value={dt.families} onChange={(e) => setDt({ families: e.target.value })} /></label>
+              <p className="ed-help">{e_.familiesHelp}</p></>}
               <p className="ed-sub">{e_.fabric}</p>
-              {(["fabric", "fabric2"] as const).filter((k) => k === "fabric" || split2 || dt.fabric2).map((k) => (
+              {(["fabric", "fabric2"] as const).filter((k) => k === "fabric" || (!std && (split2 || dt.fabric2))).map((k) => (
                 <div key={k} className="ed-photo ed-fabric">
                   <span className="ed-swatch" style={{ backgroundImage: `url("${dt[k] ?? (k === "fabric2" ? dt.fabric : null) ?? "/img/dot-pagne-demo.webp"}")` }} aria-hidden="true" />
                   <span className="muted">{k === "fabric2" ? e_.fabricWomen : dt.fabric ? (split2 || dt.fabric2 ? e_.fabricMen : e_.fabricYours) : e_.fabricDemo}</span>
@@ -424,7 +424,7 @@ export default function Editor({ prices = null, order }: { prices?: Prices | nul
                 </div>
               ))}
               <p className="ed-help">{e_.fabricHelp}</p>
-              <label className="ed-check"><input type="checkbox" checked={split2 || !!dt.fabric2} onChange={(e) => { setSplit2(e.target.checked); if (!e.target.checked) removePhoto("fabric2"); }} /> {e_.fabricSplit}</label>
+              {!std && <label className="ed-check"><input type="checkbox" checked={split2 || !!dt.fabric2} onChange={(e) => { setSplit2(e.target.checked); if (!e.target.checked) removePhoto("fabric2"); }} /> {e_.fabricSplit}</label>}
               <label>{e_.fabricScale} · {dt.scale} %<input id="fscale" type="range" min={50} max={200} step={10} value={dt.scale} onChange={(e) => setDt({ scale: +e.target.value })} /></label>
             </Sec>
           )}

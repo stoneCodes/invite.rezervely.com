@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Save the date Origami · ouvertures</title>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Pinyon+Script&family=Jost:wght@300;500&family=Cormorant+Garamond:ital@0;1&display=swap" rel="stylesheet">
+<style>
+/* Maquette : 3 ouvertures « waouh » pour le save the date Origami (papier sculpté, lumière dans l'obscurité).
+   Chaque téléphone se joue au toucher ; « Rejouer » remet au début. Photos : public/img/origami-*.webp. */
+:root{--ink:#2B2419;--gold:#A8884F;
+  --foil:linear-gradient(115deg,#9c7a3e 0%,#e9d5a3 22%,#b8955e 40%,#f6e7c1 58%,#a8884f 78%,#d9c08a 100%)}
+*{box-sizing:border-box}
+body{margin:0;background:#E9E2D6;color:var(--ink);font:300 15px/1.5 Jost,system-ui,sans-serif}
+header.top{max-width:1180px;margin:0 auto;padding:34px 20px 6px;text-align:center}
+header.top small{font:500 .62rem Jost;letter-spacing:.4em;text-transform:uppercase;color:#8a6a3a}
+header.top h1{margin:8px 0 6px;font:400 2.6rem/1.1 Italiana}
+header.top p{margin:0 auto;max-width:760px;color:#5a4630}
+.grid{max-width:1180px;margin:0 auto;padding:24px 16px 50px;display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media (max-width:980px){.grid{grid-template-columns:1fr;justify-items:center}}
+.col{display:grid;justify-items:center;gap:12px;align-content:start}
+.tag{font:400 1.9rem/1.1 Italiana;text-align:center}.tag b{font-weight:400;color:var(--gold)}
+.col h2{margin:0;font:italic 400 1.3rem Cormorant Garamond;text-align:center;max-width:330px}
+.col ul{margin:0;padding-left:18px;max-width:330px;font-size:.92rem;color:#4a3a28}.col ul li{margin:4px 0}
+.again{border:0;background:transparent;font:500 .6rem Jost;letter-spacing:.3em;text-transform:uppercase;color:#7a6448;cursor:pointer;padding:6px 10px;box-shadow:inset 0 0 0 1px rgba(168,136,79,.5);border-radius:20px}
+
+.ph{position:relative;width:300px;height:640px;border-radius:44px;background:#0b0907;padding:10px;box-shadow:0 30px 60px -25px rgba(40,30,15,.6)}
+.ph::before{content:"";position:absolute;left:50%;top:18px;width:90px;height:24px;margin-left:-45px;border-radius:14px;background:#000;z-index:30}
+.scr{position:relative;height:100%;border-radius:35px;overflow:hidden;background:#120d08;cursor:pointer;-webkit-user-select:none;user-select:none;touch-action:none}
+.scr canvas.dust{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.lbl{position:absolute;left:0;right:0;text-align:center;font:500 .5rem Jost;letter-spacing:.38em;text-transform:uppercase;color:rgba(240,222,186,.8);z-index:15;transition:opacity .6s}
+.sup{top:84px;font:italic 400 1.05rem Cormorant Garamond;letter-spacing:.02em;text-transform:none;color:rgba(240,222,186,.75);opacity:0;animation:in 1.6s ease .5s forwards}
+@keyframes in{to{opacity:1}}
+.cta{bottom:34px;opacity:0;animation:in 1s ease 1.6s forwards}
+.cta::before{content:"";display:block;width:26px;height:26px;margin:0 auto 10px;border-radius:50%;border:1px solid rgba(232,208,160,.55);box-shadow:0 0 14px rgba(232,200,140,.45);animation:breath 2.2s ease-in-out infinite}
+@keyframes breath{50%{transform:scale(.7);box-shadow:0 0 22px rgba(240,210,150,.9)}}
+.is-go .lbl{opacity:0 !important;animation:none}
+
+/* Carte finale commune : la feuille dépliée de face, date en dorure */
+.card{position:absolute;left:8%;right:8%;top:50%;translate:0 -50%;padding:34px 18px 28px;text-align:center;z-index:12;
+  background:url(../../public/img/origami-relief-plat-v.webp) center/cover,#F8F3EA;box-shadow:0 30px 60px -20px rgba(0,0,0,.6),inset 0 0 0 6px #F8F3EA,inset 0 0 0 7px #C9A866,inset 0 0 0 10px #F8F3EA,inset 0 0 0 10.6px rgba(201,168,102,.7);
+  opacity:0;transform:scale(.6) rotateX(30deg);transition:opacity 1s ease,transform 1.4s cubic-bezier(.2,.8,.2,1)}
+.is-card .card{opacity:1;transform:none}
+.card small{display:block;font:500 .5rem Jost;letter-spacing:.42em;text-transform:uppercase;color:#8a6a3a}
+.card .nm{margin:10px 0 2px;font:400 2.2rem/1.05 Pinyon Script;color:var(--ink)}
+.card .d{margin:14px 0 0;font:400 4.6rem/1 Italiana;background:linear-gradient(100deg,#8a6a30 0%,#c9a560 30%,#fff3cf 45%,#c9a560 60%,#8a6a30 100%) 200% 0/250% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.is-card .card .d{animation:shine 2.6s ease .9s forwards}
+@keyframes shine{to{background-position:-60% 0}}
+.card .m{font:500 .6rem Jost;letter-spacing:.38em;text-transform:uppercase}
+.card .v{margin-top:10px;font:italic 400 1rem Cormorant Garamond;color:#5a4630}
+.card .n{margin-top:14px;font:500 .48rem Jost;letter-spacing:.32em;text-transform:uppercase;color:#8a6a3a}
+.card>*{opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+.is-card .card>*{opacity:1;transform:none}
+.is-card .card>:nth-child(2){transition-delay:.35s}.is-card .card>:nth-child(3){transition-delay:.6s}.is-card .card>:nth-child(4){transition-delay:.8s}.is-card .card>:nth-child(5){transition-delay:1s}.is-card .card>:nth-child(6){transition-delay:1.3s}
+.paperbg{position:absolute;inset:0;background:url(../../public/img/origami-papier.webp) 0 0/400px #EFE8DC;opacity:0;transition:opacity 1.2s ease .2s;z-index:1}
+.is-card .paperbg{opacity:1}
+.flash{position:absolute;inset:0;z-index:18;pointer-events:none;opacity:0;background:radial-gradient(circle at 50% 48%,#fffaf0 0,#ffe7b0 25%,rgba(255,210,140,0) 70%)}
+.is-burst .flash{animation:flash 1.5s ease-out forwards}
+@keyframes flash{0%{opacity:0;transform:scale(.2)}18%{opacity:1;transform:scale(1.4)}100%{opacity:0;transform:scale(2)}}
+.rays{position:absolute;left:50%;top:48%;width:900px;height:900px;margin:-450px 0 0 -450px;z-index:9;pointer-events:none;opacity:0;
+  background:repeating-conic-gradient(from 0deg,rgba(255,226,160,.38) 0 4deg,rgba(255,226,160,0) 4deg 15deg);-webkit-mask:radial-gradient(circle,#000 0,transparent 60%);mask:radial-gradient(circle,#000 0,transparent 60%)}
+.is-burst .rays{animation:rays 3.2s ease-out forwards}
+@keyframes rays{0%{opacity:0;transform:scale(.3) rotate(0)}25%{opacity:1}100%{opacity:0;transform:scale(1.2) rotate(40deg)}}
+
+/* ---------- A. La lanterne : le bloc plié brille de l'intérieur, on tire le ruban ---------- */
+.A .table{position:absolute;inset:0;background:radial-gradient(ellipse 80% 40% at 50% 62%,rgba(120,84,40,.45),transparent 70%),radial-gradient(circle at 50% 46%,rgba(60,40,20,.6),transparent 60%)}
+.A .glow{position:absolute;left:50%;top:47%;width:280px;height:220px;margin:-110px 0 0 -140px;border-radius:50%;background:radial-gradient(closest-side,rgba(255,206,120,.75),rgba(255,180,90,.25) 55%,transparent);filter:blur(12px);animation:pulse 2.4s ease-in-out infinite;z-index:3}
+@keyframes pulse{50%{opacity:.55;transform:scale(.88)}}
+.A .blk{position:absolute;left:50%;top:47%;width:230px;translate:-50% -50%;z-index:4;transition:transform 1s cubic-bezier(.5,0,.2,1),filter 1s,opacity .6s}
+.A .blk img{display:block;width:100%}
+.A .closed{filter:brightness(.42) contrast(1.1) drop-shadow(0 0 18px rgba(255,200,120,.55));animation:breathe 2.4s ease-in-out infinite}
+@keyframes breathe{50%{filter:brightness(.55) contrast(1.1) drop-shadow(0 0 30px rgba(255,205,130,.85))}}
+.A .open{opacity:0;transform:scale(.9)}
+.A .rib{position:absolute;left:calc(50% + 86px);top:calc(47% - 92px);width:22px;height:22px;margin:-11px;border-radius:50%;z-index:6;box-shadow:0 0 0 1px rgba(255,230,180,.7),0 0 16px rgba(255,214,150,.9);animation:breath 1.8s ease-in-out infinite}
+.A.is-go .closed{animation:none;filter:brightness(1.4) drop-shadow(0 0 40px rgba(255,214,150,1));transform:translateY(-6px) scale(1.04)}
+.A.is-go .rib{opacity:0;transition:opacity .3s}
+.A.is-go .glow{animation:none;opacity:1;transform:scale(1.8);transition:transform 1.2s,opacity 1.2s}
+.A.is-open .closed{opacity:0;transform:scale(1.15)}
+.A.is-open .open{opacity:1;transform:scale(1.25) rotate(-4deg);filter:brightness(1.3) drop-shadow(0 0 50px rgba(255,214,150,.9))}
+.A.is-card .blk,.A.is-card .glow,.A.is-card .table{opacity:0;transition:opacity .6s}
+
+/* ---------- B. Le filigrane : maintenir pour allumer la lumière derrière le papier ---------- */
+.B .rel{position:absolute;inset:-3%;background:url(../../public/img/origami-relief-plie-v.webp) center/cover;filter:brightness(calc(.16 + var(--k,0) * .5)) sepia(.3);transition:filter .2s}
+.B .spot{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;background:radial-gradient(circle at var(--sx,30%) var(--sy,30%),rgba(255,226,170,.28),transparent 32%)}
+.B .back{position:absolute;inset:0;mix-blend-mode:screen;pointer-events:none;opacity:var(--k,0);
+  background:radial-gradient(circle at 50% 46%,rgba(255,214,140,.95),rgba(255,180,90,.4) calc(10% + var(--k,0) * 40%),transparent calc(20% + var(--k,0) * 60%))}
+.B .wm{position:absolute;left:0;right:0;top:46%;translate:0 -50%;text-align:center;mix-blend-mode:screen;pointer-events:none;color:rgba(255,226,170,1);
+  opacity:calc(var(--k,0) * 1.1 - .15);filter:blur(calc((1 - var(--k,0)) * 6px + .6px))}
+.B .wm b{display:block;font:400 6.4rem/1 Italiana}.B .wm span{font:500 .62rem Jost;letter-spacing:.4em;text-transform:uppercase}
+.B .wm i{display:block;margin-bottom:8px;font:400 2rem Pinyon Script;font-style:normal}
+.B .ring{position:absolute;left:50%;bottom:76px;width:56px;height:56px;margin-left:-28px;z-index:15;transition:opacity .4s}
+.B .ring circle{fill:none;stroke:rgba(240,210,150,.9);stroke-width:1.5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--k,0));transform:rotate(-90deg);transform-origin:50% 50%}
+.B .ring circle.b{stroke:rgba(240,210,150,.25);stroke-dashoffset:0}
+.B.is-burst .rel{filter:brightness(1.1);transition:filter 1.2s}
+.B.is-card .rel,.B.is-card .wm,.B.is-card .back,.B.is-card .spot,.B.is-card .ring{opacity:0;transition:opacity .8s}
+
+/* ---------- C. Le sceau de lumière : le médaillon se fissure de lumière ---------- */
+.C .blk{position:absolute;left:50%;top:50%;width:250px;translate:-50% -50%;filter:brightness(.32) contrast(1.15);z-index:2;transition:filter 1s,opacity .8s,transform 1.2s}
+.C .cone{position:absolute;left:50%;top:0;width:340px;height:76%;margin-left:-170px;z-index:3;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(180deg,rgba(255,232,190,.0),rgba(255,232,190,.16));clip-path:polygon(44% 0,56% 0,92% 100%,8% 100%);filter:blur(4px);animation:flick 4s ease-in-out infinite}
+@keyframes flick{50%{opacity:.75}}
+.C .seal{position:absolute;left:50%;top:44%;width:110px;height:110px;margin:-55px;z-index:5;border-radius:50%;background:url(../../public/img/origami-medaillon.webp) center/100%;
+  box-shadow:0 0 30px rgba(255,210,140,.5),0 12px 20px rgba(0,0,0,.6);display:grid;place-items:center}
+.C .seal span{font:400 2rem Pinyon Script;color:#6b4f1c;text-shadow:0 1px 0 rgba(255,236,170,.75),0 -1px 1px rgba(70,48,14,.5)}
+.C .seal svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.C .seal path{fill:none;stroke:#fff6dc;stroke-width:1.6;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px #ffd890) drop-shadow(0 0 8px #ffbf60)}
+.C.is-crack1 .seal path.c1{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease-out}
+.C.is-crack2 .seal path.c2{stroke-dashoffset:0;transition:stroke-dashoffset .35s ease-out}
+.C.is-crack3 .seal path.c3{stroke-dashoffset:0;transition:stroke-dashoffset .5s ease-out}
+.C.is-crack1 .seal{animation:shake .25s}.C.is-crack2 .seal{animation:shake .25s .02s}.C.is-crack3 .seal{animation:shake .3s;box-shadow:0 0 60px rgba(255,214,150,1),0 12px 20px rgba(0,0,0,.6)}
+@keyframes shake{25%{translate:-2px 1px}50%{translate:2px -1px}75%{translate:-1px -1px}}
+.C .shards{position:absolute;left:50%;top:44%;z-index:6;pointer-events:none}
+.C .shards i{position:absolute;width:40px;height:40px;margin:-20px;background:url(../../public/img/origami-medaillon.webp) center/110px;opacity:0}
+.C.is-burst .seal{opacity:0;transition:opacity .1s}
+.C.is-burst .shards i{animation:shard 1.4s cubic-bezier(.2,.7,.3,1) forwards}
+@keyframes shard{0%{opacity:1;transform:translate(0,0) rotate(0)}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(.4)}}
+.C.is-burst .blk{filter:brightness(1.2) drop-shadow(0 0 40px rgba(255,214,150,.9));transform:scale(1.1)}
+.C.is-card .blk,.C.is-card .cone{opacity:0}
+.C .tip{top:calc(44% + 74px)}
+</style></head><body>
+<header class="top"><small>Save the date · Origami</small><h1>Trois ouvertures « waouh »</h1>
+<p>Chaque ouverture commence dans la pénombre (petit suspense : une lumière qui respire, une phrase qui apparaît), puis un geste déclenche un éclat de lumière qui révèle la date. Touchez chaque téléphone ; « Rejouer » pour revoir.</p></header>
+<div class="grid">
+
+<div class="col"><span class="tag"><b>A</b> · La lanterne de papier</span>
+  <div class="ph"><div class="scr A" data-v="A">
+    <div class="paperbg"></div><div class="table"></div><div class="glow"></div>
+    <div class="blk closed"><img src="../../public/img/origami-std-bloc-ferme.webp" alt=""></div>
+    <div class="blk open"><img src="../../public/img/origami-std-bloc-ouvert.webp" alt=""></div>
+    <span class="rib"></span><div class="rays"></div><div class="flash"></div>
+    <p class="lbl sup">Quelque chose se prépare…</p><p class="lbl cta">Tirez le ruban</p>
+    <div class="card"><small>Save the date</small><p class="nm">Léa &amp; Samuel</p><p class="d">13</p><p class="m">Juin 2027</p><p class="v">Domaine des Tilleuls · Versailles</p><p class="n">L'invitation suivra</p></div>
+    <canvas class="dust"></canvas></div></div>
+  <button class="again" data-r="A">Rejouer</button>
+  <h2>Le bloc plié brille de l'intérieur ; on tire le ruban, il s'ouvre dans un éclat de lumière</h2>
+  <ul><li>Pénombre : le bloc respire, la lumière fuit entre les plis, le ruban scintille.</li>
+  <li>Tirer le ruban : le bloc s'illumine, se déplie, rayons et poussière d'or.</li>
+  <li>La feuille se pose de face, la date se dore d'un reflet qui passe.</li></ul></div>
+
+<div class="col"><span class="tag"><b>B</b> · Le filigrane</span>
+  <div class="ph"><div class="scr B" data-v="B">
+    <div class="paperbg"></div><div class="rel"></div><div class="spot"></div><div class="back"></div>
+    <div class="wm"><i>Léa &amp; Samuel</i><b>13</b><span>Juin 2027</span></div>
+    <svg class="ring" viewBox="0 0 56 56"><circle class="b" cx="28" cy="28" r="26" pathLength="1"/><circle cx="28" cy="28" r="26" pathLength="1"/></svg>
+    <div class="rays"></div><div class="flash"></div>
+    <p class="lbl sup">Une date se cache dans ce papier…</p><p class="lbl cta" style="bottom:20px">Maintenez pour l'éclairer</p>
+    <div class="card"><small>Save the date</small><p class="nm">Léa &amp; Samuel</p><p class="d">13</p><p class="m">Juin 2027</p><p class="v">Domaine des Tilleuls · Versailles</p><p class="n">L'invitation suivra</p></div>
+    <canvas class="dust"></canvas></div></div>
+  <button class="again" data-r="B">Rejouer</button>
+  <h2>Le papier plié dans le noir ; on maintient le doigt, une lumière s'allume derrière et la date apparaît en transparence</h2>
+  <ul><li>Pénombre : une petite lumière glisse sur les plis (elle suit le doigt).</li>
+  <li>Maintenir : la lumière grandit derrière le papier, la date se dessine à travers les fibres, comme un filigrane.</li>
+  <li>Au bout : éclat, le papier s'illumine et la date se pose en dorure.</li></ul></div>
+
+<div class="col"><span class="tag"><b>C</b> · Le sceau de lumière</span>
+  <div class="ph"><div class="scr C" data-v="C">
+    <div class="paperbg"></div>
+    <div class="blk"><img src="../../public/img/origami-std-bloc-ferme.webp" alt="" style="width:100%;display:block"></div><div class="cone"></div>
+    <div class="seal"><span>L&amp;S</span><svg viewBox="0 0 110 110">
+      <path class="c1" pathLength="1" d="M55 55 L40 30 L44 18 M40 30 L26 26"/>
+      <path class="c2" pathLength="1" d="M55 55 L82 46 L94 52 M82 46 L86 30 M55 55 L62 84 L56 98"/>
+      <path class="c3" pathLength="1" d="M55 55 L24 68 L14 64 M24 68 L28 86 M55 55 L74 74 L90 84 M62 84 L76 92"/></svg></div>
+    <div class="shards"></div><div class="rays"></div><div class="flash"></div>
+    <p class="lbl sup">Un secret scellé d'or…</p><p class="lbl cta tip">Touchez le sceau (3 fois)</p>
+    <div class="card"><small>Save the date</small><p class="nm">Léa &amp; Samuel</p><p class="d">13</p><p class="m">Juin 2027</p><p class="v">Domaine des Tilleuls · Versailles</p><p class="n">L'invitation suivra</p></div>
+    <canvas class="dust"></canvas></div></div>
+  <button class="again" data-r="C">Rejouer</button>
+  <h2>Un sceau doré sur le bloc, sous un rai de lumière ; à chaque toucher, il se fissure de lumière, puis éclate</h2>
+  <ul><li>Pénombre : seul le sceau est éclairé, comme dans une vitrine.</li>
+  <li>Trois touchers : des fissures de lumière apparaissent et grandissent (le suspense monte).</li>
+  <li>Au troisième : le sceau éclate en éclats d'or, éclair, rayons, et la feuille apparaît.</li></ul></div>
+</div>
+
+<script>
+// Poussière d'or : particules qui jaillissent du centre puis retombent en scintillant.
+function dust(cv, n = 90) { const ctx = cv.getContext("2d"), W = cv.width = cv.clientWidth * 2, H = cv.height = cv.clientHeight * 2;
+  const P = Array.from({ length: n }, () => { const a = Math.random() * Math.PI * 2, v = 4 + Math.random() * 14; return { x: W / 2, y: H * .47, vx: Math.cos(a) * v, vy: Math.sin(a) * v - 6, r: 1 + Math.random() * 2.6, l: 1, t: Math.random() * 6 }; });
+  let f = 0; (function tick() { ctx.clearRect(0, 0, W, H); let alive = 0;
+    for (const p of P) { p.vx *= .97; p.vy = p.vy * .97 + .22; p.x += p.vx; p.y += p.vy; p.l -= .007; if (p.l <= 0) continue; alive++;
+      const tw = .55 + .45 * Math.sin(f * .3 + p.t); ctx.fillStyle = `rgba(255,${206 + 30 * tw | 0},${130 + 60 * tw | 0},${p.l * tw})`; ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 2, 0, 7); ctx.fill(); }
+    f++; if (alive) requestAnimationFrame(tick); else ctx.clearRect(0, 0, W, H); })(); }
+// Son : petit souffle et carillon (synthétisés, après le geste).
+let AC; const chime = () => { try { AC = AC || new AudioContext(); const t = AC.currentTime; [784, 1175, 1568, 2349].forEach((f, i) => { const o = AC.createOscillator(), g = AC.createGain(); o.frequency.value = f; g.gain.setValueAtTime(0, t + i * .1); g.gain.linearRampToValueAtTime(.06, t + i * .1 + .01); g.gain.exponentialRampToValueAtTime(.0001, t + i * .1 + 1.6); o.connect(g).connect(AC.destination); o.start(t + i * .1); o.stop(t + i * .1 + 1.7); }); } catch (e) {} };
+const T = [];
+const at = (ms, fn) => T.push(setTimeout(fn, ms));
+function burst(s) { s.classList.add("is-burst"); dust(s.querySelector(".dust")); chime(); at(1300, () => s.classList.add("is-card")); }
+
+// A
+const A = document.querySelector('[data-v="A"]');
+A.addEventListener("click", () => { if (A.classList.contains("is-go")) return; A.classList.add("is-go");
+  at(900, () => A.classList.add("is-open")); at(1500, () => burst(A)); });
+
+// B : maintenir
+const B = document.querySelector('[data-v="B"]'); let k = 0, hold = false, done = false, raf = 0;
+B.addEventListener("pointermove", (e) => { const r = B.getBoundingClientRect(); B.style.setProperty("--sx", `${e.clientX - r.left}px`); B.style.setProperty("--sy", `${e.clientY - r.top}px`); });
+B.addEventListener("pointerdown", () => { if (done) return; hold = true; B.classList.add("is-go"); if (!raf) raf = requestAnimationFrame(stepB); });
+addEventListener("pointerup", () => { hold = false; });
+function stepB() { k = hold ? Math.min(1, k + .011) : Math.max(0, k - .02); B.style.setProperty("--k", k.toFixed(3));
+  if (k >= 1 && !done) { done = true; burst(B); raf = 0; return; } raf = k > 0 || hold ? requestAnimationFrame(stepB) : 0; if (!raf && !done) B.classList.remove("is-go"); }
+let sweep = 0; (function sw() { if (!hold && !done) { sweep += .01; B.style.setProperty("--sx", `${50 + Math.cos(sweep) * 35}%`); B.style.setProperty("--sy", `${42 + Math.sin(sweep * 1.3) * 22}%`); } requestAnimationFrame(sw); })();
+
+// C : trois touchers
+const C = document.querySelector('[data-v="C"]'); let hits = 0;
+const sh = C.querySelector(".shards"); for (let i = 0; i < 12; i++) { const a = i / 12 * Math.PI * 2, d = 140 + Math.random() * 90, el = document.createElement("i");
+  el.style.cssText = `--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${(Math.random() * 2 - 1) * 400}deg;background-position:${50 + Math.cos(a) * 40}% ${50 + Math.sin(a) * 40}%;clip-path:polygon(50% 0,100% 40%,70% 100%,10% 80%)`; sh.append(el); }
+C.addEventListener("click", () => { if (hits >= 3) return; hits++; C.classList.add("is-go", `is-crack${hits}`); if (hits === 3) at(500, () => burst(C)); });
+
+document.querySelectorAll(".again").forEach((b) => b.addEventListener("click", () => { const s = document.querySelector(`[data-v="${b.dataset.r}"]`);
+  s.className = `scr ${b.dataset.r}`; s.querySelectorAll(".lbl").forEach((l) => { l.style.animation = "none"; void l.offsetWidth; l.style.animation = ""; });
+  if (s === B) { k = 0; done = false; B.style.setProperty("--k", 0); } if (s === C) hits = 0; }));
+</script>
+</body></html>

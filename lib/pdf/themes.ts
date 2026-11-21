@@ -13,7 +13,7 @@ export type PdfTheme = {
 };
 
 /** Le Record force l'ajout d'un thème PDF quand un modèle rejoint TEMPLATES. */
-export const PDF_THEMES: Record<TemplateId, PdfTheme> = {
+const BASE_THEMES: Record<Exclude<TemplateId, "std-cygnes" | "std-jardin" | "std-appel" | "std-origami" | "std-velours" | "std-dot">, PdfTheme> = {
   cygnes: {
     background: "#FFFAF8", text: "#4A2E35", muted: "#8C6B71", accent: "#B0606F", rule: "#E9D0D2",
     titleFont: "/fonts/pdf/CormorantGaramond-VF.ttf", bodyFont: "/fonts/pdf/Jost-VF.ttf", scriptFont: "/fonts/pdf/PinyonScript-Regular.ttf", ornament: "/pdf/ornaments/cygnes.svg",
@@ -78,4 +78,15 @@ export const PDF_THEMES: Record<TemplateId, PdfTheme> = {
     background: "#FBF7EF", text: "#3B3128", muted: "#76685A", accent: "#A8844F", rule: "#E5D9C4",
     titleFont: "/fonts/pdf/CormorantGaramond-VF.ttf", bodyFont: "/fonts/pdf/Jost-VF.ttf", scriptFont: "/fonts/pdf/PinyonScript-Regular.ttf", ornament: "/pdf/ornaments/boule-neige.svg",
   },
+};
+
+/** Save the date des autres collections : même thème que l'invitation assortie. */
+export const PDF_THEMES: Record<TemplateId, PdfTheme> = {
+  ...BASE_THEMES,
+  "std-cygnes": BASE_THEMES["cygnes"],
+  "std-jardin": BASE_THEMES["jardin-nuit"],
+  "std-appel": BASE_THEMES["appel"],
+  "std-origami": BASE_THEMES["origami"],
+  "std-velours": BASE_THEMES["velours"],
+  "std-dot": BASE_THEMES["dot"],
 };

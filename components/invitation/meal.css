@@ -32,7 +32,7 @@
 /* Pastille choisie aux couleurs du bouton « Envoyer » de chaque modèle */
 body[data-tpl="appel"] .ml{--ml-accent:#3A2410;--ml-on:#FBF4EA}
 body[data-tpl="boule-neige"] .ml{--ml-accent:#B8955E;--ml-on:#33281E}
-body[data-tpl="origami"] .ml{--ml-accent:#4B3A30;--ml-on:#FBF6EE}
+body[data-tpl="origami"] .ml{--ml-accent:#2B2419;--ml-on:#F6EFE2}
 body[data-tpl="velours"] .ml{--ml-accent:#C9A46A;--ml-on:#38252A}
 body[data-tpl="livre"] .ml{--ml-accent:#A8884F;--ml-on:#FFFAF1}
 body[data-tpl="nuage"] .ml{--ml-accent:#3D3229;--ml-on:#F3E4C4}

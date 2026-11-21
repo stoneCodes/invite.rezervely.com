@@ -163,8 +163,8 @@ function sampleEn(): InvitationData {
 
 /** Exemple de départ d'un modèle : mariage, mariage musulman (velours) ou anniversaire. */
 export function sampleFor(template: TemplateId, lang: Lang = "fr"): InvitationData {
-  if (template === "velours") return veloursSampleData(lang);
-  if (template === "dot") return dotSampleData(lang);
+  if (template === "velours" || template === "std-velours") return veloursSampleData(lang);
+  if (template === "dot" || template === "std-dot") return dotSampleData(lang);
   if (isBirthday(template)) return birthdaySample(template, lang);
   if (template === "nuage") { const b = babySample(lang); return { ...b, baby: { ...b.baby!, sex: "fille", reveal: true } }; }
   if (isBaby(template)) return babySample(lang);
