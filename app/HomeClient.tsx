@@ -1,5 +1,6 @@
 "use client";
 import LegalLinks from "@/components/LegalLinks";
+import CategoryNav from "@/components/CategoryNav";
 import "./home.css";
 import Link from "next/link";
 import Logo from "@/components/Logo";
@@ -261,7 +262,7 @@ export default function HomeClient({publicPromo,order,price,reviews,reviewStats}
         <h2>{h.finalTitle} <span className="gold-text">{h.finalGold}</span></h2>
         <a className="btn-s" href="/creer" onClick={celebrate("/creer")}>{h.ctaCreate}</a>
       </section>
-      <footer className="gl-wave">{h.footer} · <a href="/espace">{t.find.title}</a><LegalLinks className="gl-legal" /></footer>
+      <footer className="gl-wave">{h.footer} · <a href="/espace">{t.find.title}</a><CategoryNav className="gl-catnav" /><LegalLinks className="gl-legal" /></footer>
 
       {demo && shown && full && (
         <div className="gl-demofull" ref={fullRef} role="dialog" aria-modal="true" aria-label={t.common.demoOf(shown.name)}>

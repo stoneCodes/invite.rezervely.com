@@ -188,6 +188,7 @@ body:has(.gl){background:#EEE6D9}
 .gl-back-link:hover span{transform:translateX(4px)}
 @media (max-width:480px){.gl-back{margin-top:28px}.gl-back-link{font-size:1.18rem}}
 .gl-legal{margin-top:10px}
+.gl-catnav{margin-top:12px}
 
 /* Vidéos du héros (components/HeroReel.tsx) : mariage → baby shower → anniversaire, en fondu.
    Voile ivoire léger (décision de Glad, 9 nov. 2026) : la vidéo reste discrète, le texte foncé est posé par-dessus. */

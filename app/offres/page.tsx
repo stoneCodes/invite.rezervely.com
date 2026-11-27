@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import Logo from "@/components/Logo";
 import LegalLinks from "@/components/LegalLinks";
+import CategoryNav from "@/components/CategoryNav";
 import { LangSwitch } from "@/components/I18n";
 import { getLang, getT } from "@/lib/i18n/server";
 import { getPrices, paymentsOn } from "@/lib/payment";
@@ -153,6 +154,7 @@ export default async function Offres() {
             <Link className="btn-s ghost" href="/#faq">{o.faqLink}</Link>
           </div>
         </section>
+        <CategoryNav className="of-catnav" />
         <LegalLinks />
       </div>
     </main>

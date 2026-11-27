@@ -6,11 +6,13 @@ import { TEMPLATES, isBirthday, type TemplateId } from "@/lib/types";
 import { birthdaySample } from "@/lib/sample";
 import type { Lang } from "@/lib/i18n";
 
-export default function PhoneTemplate({ template, names, lang, compact = false }: {
+export default function PhoneTemplate({ template, names, lang, compact = false, tag }: {
   template: TemplateId;
   names: [string, string];
   lang: Lang;
   compact?: boolean;
+  /** Petite étiquette posée à cheval sur le bas du téléphone (ex. « Enfant »). */
+  tag?: string;
 }) {
   const t = useT();
   const model = TEMPLATES.find((item) => item.id === template)!;
@@ -29,6 +31,7 @@ export default function PhoneTemplate({ template, names, lang, compact = false }
         <span className="ph-hint" style={{ top: `calc(50% + (${model.phone.hint.top} - 50) * var(--sy, 1) * 1%)`, color: ("ink" in model.phone.hint && model.phone.hint.ink) || model.phone.ink }}>{t.gallery.hints[template]}</span>
         <span className="ph-home-indicator" aria-hidden="true" />
       </div>
+      {tag && <small className="ph-kids">{tag}</small>}
     </div>
   );
 }

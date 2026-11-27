@@ -87,7 +87,7 @@ Ce que les gens tapent vraiment. On vise d'abord la France, en français.
 
 ## 4. Pages à créer (par ordre d'intérêt)
 
-1. **Une page par catégorie** (le plus rentable) :
+1. **Une page par catégorie** (le plus rentable). ✅ **Faites le 27 nov. 2026** : `/faire-part-mariage`, `/mariage-coutumier`, `/invitation-anniversaire`, `/invitation-baby-shower` (voir CLAUDE.md). Reste : `/save-the-date`, et un lien depuis les filtres de la galerie de l'accueil.
    - `/faire-part-mariage` : « Faire-part de mariage animé en ligne »
    - `/save-the-date` : « Save the date digital »
    - `/invitation-anniversaire` : « Invitation d'anniversaire en ligne »
