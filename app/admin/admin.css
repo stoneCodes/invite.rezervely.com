@@ -213,3 +213,87 @@ details[open] .ad-music-chev{rotate:225deg;translate:0 2px}
 .ad-price-trio{display:grid;grid-template-columns:auto auto;gap:4px 16px;margin:4px 0 0;align-items:baseline}.ad-price-trio dt{color:#746B63;font-size:13px}.ad-price-trio dd{margin:0;color:#81643A;font:24px Italiana,Georgia,serif;text-align:right}
 .ad-price-hint{margin:0;font-size:13px;line-height:1.5}
 .ad-input-suffix span{white-space:nowrap}
+
+/* ── Thème noir de l'admin (29 nov. 2026, demandé par Glad) ──
+   Écrase la palette claire ci-dessus : fond encre chaude, panneaux brun très sombre, filets et titres dorés. */
+.ad-app,.ad-shell{--ink:#F1E9DB;--muted:#A99C8A;--paper:#0B0907;--card:#16120E;--field:#0F0C09;--line:rgba(210,182,127,.16);--accent:#D9BE86;color-scheme:dark}
+.ad-app{background:radial-gradient(ellipse 80% 50% at 70% -10%,rgba(210,182,127,.07),transparent 60%),#0B0907;color:#F1E9DB}
+.ad-shell{background:radial-gradient(ellipse at 50% 0%,rgba(210,182,127,.12),transparent 55%),#0B0907;color:#F1E9DB}
+.ad-card{border-color:rgba(210,182,127,.22);background:linear-gradient(180deg,#1A1510,#130F0B);box-shadow:0 30px 90px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,240,210,.05)}
+.ad-card h1{color:#F1E9DB}.ad-kicker,.ad-price-kicker{color:#D2B67F}
+.ad-note{color:#A99C8A}.ad-error{color:#F0A8A8}
+.ad-card input,.ad-main select,.ad-filters input,.ad-filters select,.ad-action-grid input,.ad-price-forms input,.ad-price-forms select,.ad-client-search input,.ad-music input:not([type=checkbox]),.ad-music select,.ad-rv-days input{border-color:rgba(210,182,127,.24);background:#0F0C09;color:#F1E9DB}
+.ad-app input::placeholder,.ad-shell input::placeholder{color:#6F6455}
+.ad-app input:focus-visible,.ad-app select:focus-visible,.ad-shell input:focus-visible{outline:2px solid rgba(210,182,127,.55);outline-offset:1px}
+.ad-header,.ad-sidebar{border-color:rgba(210,182,127,.12);background:rgba(15,12,9,.96)}
+.ad-header>a{color:#D2B67F}
+.ad-header nav a,.ad-main a{color:#D9BE86}
+.ad-header span,.ad-title form label,.ad-filters label,.ad-action-grid label,.ad-price-forms label,.ad-pagination,.ad-page-intro,.ad-client-search label{color:#A99C8A}
+.ad-header button,.ad-card button,.ad-filters button,.ad-action-grid button,.ad-title form button,.ad-price-forms button,.ad-payment-toggle button,.ad-tpl-save,.ad-music-main,.ad-rv-actions .ad-rv-pub,.ad-login-tabs button[aria-pressed=true],.ad-rv-tabs button.active{border-color:#C9A96B;background:linear-gradient(110deg,#E6D1A1,#B8955A);color:#1E1812}
+.ad-action-grid .ad-danger{border-color:#b9636d;background:#5a1f26;color:#fff}
+.ad-stat,.ad-panel{border-color:rgba(210,182,127,.14);background:linear-gradient(180deg,#17130F,#13100C);box-shadow:0 14px 34px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,240,210,.035)}
+.ad-stat span,.ad-stat small,.ad-panel p,.ad-price-intro p,.ad-price-current span,.ad-payment-toggle small,.ad-sample,.ad-chart-day small,.ad-funnel-step span,.ad-funnel-step small,.ad-music-help,.ad-price-trio dt{color:#A99C8A}
+.ad-stat strong,.ad-detail-dialog,.ad-detail-content>header button{color:#F1E9DB}
+.ad-panel h2,.ad-panel h3,.ad-price-intro h1,.ad-price-current strong,.ad-price-section-heading h2,.ad-detail-content>header h2,.ad-detail-content section h3,.ad-price-trio dd{color:#D9BE86}
+.ad-price-intro{border-color:rgba(210,182,127,.16);background:radial-gradient(ellipse at top right,rgba(210,182,127,.14),transparent 50%),linear-gradient(180deg,#19140F,#13100C)}
+.ad-price-intro h1{color:#F1E9DB}
+.ad-price-current{border-color:rgba(210,182,127,.2)}
+.ad-sale-state small,.ad-stripe-mode small,.ad-muted,.ad-client-expand-count,.ad-client-expand li small,.ad-client-suggestions p{color:#A99C8A}
+.ad-price-message{color:#D9BE86}
+.ad-period-links a,.ad-client-list-title>span,.ad-client-expand summary{border-color:rgba(210,182,127,.24);color:#D9BE86}
+.ad-period-links a[aria-current=page]{background:linear-gradient(110deg,#E6D1A1,#B8955A);color:#1E1812}
+.ad-chart,.ad-detail-content li,.ad-app th,.ad-app td,.ad-breakdown li,.ad-client-expand li{border-color:rgba(210,182,127,.12)}
+.ad-app th{color:#A99C8A}
+.ad-detail-content>header span,.ad-detail-content dt,.ad-detail-content li a span:last-child,.ad-detail-empty{color:#A99C8A}
+.ad-bar-views{background:#D2B67F}.ad-bar-visits{background:#B9808E}.ad-funnel-track{background:#2A231B}
+.ad-sidebar-label{color:#7E7262}.ad-sidebar nav a{color:#BFB3A2}
+.ad-sidebar nav a:hover{background:rgba(210,182,127,.07);color:#F1E9DB}
+.ad-sidebar nav a.active{border-color:rgba(210,182,127,.22);background:linear-gradient(100deg,rgba(210,182,127,.17),rgba(210,182,127,.04));color:#E6CF9B}
+.ad-sidebar-icon{color:#D2B67F}
+.ad-stat-button:hover,.ad-stat-button:focus-visible,.ad-detail-button:hover,.ad-detail-button:focus-visible{border-color:rgba(210,182,127,.5);background:#1C1712}
+.ad-detail-dialog{border-color:rgba(210,182,127,.22);background:#16120E;box-shadow:0 30px 100px rgba(0,0,0,.7)}
+.ad-detail-dialog::backdrop{background:rgba(5,4,3,.72)}
+.ad-detail-content>header button,.ad-detail-content dl>div,.ad-client-expand>div{border-color:rgba(210,182,127,.14);background:#0F0C09}
+.ad-mini-danger,.ad-danger-message{border-color:#8a4750;background:#2a1418;color:#F0B3B8}
+.ad-list-delete small{color:#F0B3B8}
+/* Modèles */
+.ad-tpl-group li,.ad-music-list li,.ad-rv-mail,.ad-rv-item{border-color:rgba(210,182,127,.13);background:#1B1612}
+.ad-tpl-rank,.ad-tpl-name small,.ad-music-origin{color:#D2B67F}
+.ad-tpl-name,.ad-music-title,.ad-music label,.ad-music-def label,.ad-level,.ad-rv-body{color:#F1E9DB!important}
+.ad-tpl-group img{box-shadow:0 0 0 1px rgba(210,182,127,.25)}
+.ad-tpl-moves button,.ad-music-play{border-color:rgba(210,182,127,.3);background:#0F0C09;color:#E6CF9B}
+.ad-tpl-moves button:hover:not(:disabled){border-color:#D2B67F;color:#F1E9DB}
+.ad-music-play[aria-pressed=true]{background:#D2B67F;color:#1E1812}
+.ad-tpl-bar{background:linear-gradient(transparent,#0B0907 30%)}
+.ad-rv-bar{background:none}
+.ad-tpl-reset{border-color:rgba(210,182,127,.28);color:#F1E9DB}
+.ad-tpl-bar small.ok,.ad-music small.ok{color:#9CCB9A}.ad-tpl-bar small.err,.ad-music small.err,.ad-rv-err{color:#F0A8A8!important}
+/* Musiques */
+.ad-music-warn{color:#E8B47E}
+.ad-music-title small{color:#F0A8A8}
+.ad-music-chev{border-color:#D2B67F}
+.ad-music-body{border-color:rgba(210,182,127,.1)}
+.ad-music-row-actions .ad-music-del,.ad-rv-actions .ad-rv-del{border-color:rgba(240,168,168,.35);background:transparent;color:#F0A8A8}
+.ad-level b{color:#D9BE86}.ad-level input[type=range]{accent-color:#D2B67F}
+/* Connexion */
+.ad-login-tabs{border-color:rgba(210,182,127,.2);background:rgba(0,0,0,.3)}
+.ad-login-tabs button{color:#A99C8A}
+/* Avis */
+.ad-rv-mail small,.ad-rv-top small,.ad-rv-empty{color:#8F8372!important}
+.ad-rv-days,.ad-rv-switch{color:#BFB3A2}
+.ad-rv-switch input{accent-color:#D2B67F}
+.ad-rv-tabs button{border-color:rgba(210,182,127,.22);background:#1B1612;color:#E3D8C6}
+.ad-rv-tabs button b{background:rgba(210,182,127,.14);color:#E6CF9B}
+.ad-rv-tabs button.active b{background:rgba(30,24,18,.18);color:#1E1812}
+.ad-rv-stars{color:#D9B76E}.ad-rv-stars i{color:#3A3127}
+.ad-rv-actions button{border-color:rgba(210,182,127,.26);background:#0F0C09;color:#E3D8C6}
+/* Menu mobile */
+@media(max-width:800px){
+  .ad-tabbar{background:rgba(15,12,9,.96);border-top-color:rgba(210,182,127,.14);box-shadow:0 -10px 30px rgba(0,0,0,.45)}
+  .ad-tabbar a,.ad-tabbar button{color:#A99C8A}
+  .ad-tabbar .active{color:#E6CF9B;background:linear-gradient(100deg,rgba(210,182,127,.18),rgba(210,182,127,.05))}
+  .ad-sheet-veil{background:rgba(0,0,0,.55)}
+  .ad-sheet{background:#16120E;border-color:rgba(210,182,127,.18);box-shadow:0 20px 60px rgba(0,0,0,.6)}
+  .ad-sheet nav a{color:#BFB3A2}
+  .ad-sheet nav a.active{background:linear-gradient(100deg,rgba(210,182,127,.17),rgba(210,182,127,.04));color:#E6CF9B}
+}
